@@ -184,7 +184,7 @@ wnesny/
 Prerequisites: Python 3.12+ and Git (Windows commands shown).
 
 ```powershell
-git clone https://github.com/elnoon2/wnesny.git
+git clone https://github.com/Youssefessam610/wnesny.git
 cd wnesny
 python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
