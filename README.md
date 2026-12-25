@@ -99,7 +99,7 @@ The academic objectives are defined in the M1 proposal and quoted here verbatim:
 | Block, report, admin review of reports | ✅ Implemented |
 | Notifications | ✅ Implemented |
 | AI results page with "Try the model", and an AI demo page (fare and interest experiments) | ✅ Implemented |
-| Coverage of most of Cairo and Giza (231 map points) | ✅ Implemented |
+| Coverage of most of Cairo and Giza (259 map points, down to Badya) | ✅ Implemented |
 | Responsive pages for phones | ✅ Implemented |
 
 ## How the matching works

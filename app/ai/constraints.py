@@ -133,6 +133,8 @@ class TripPlan:
 
     def detour_min(self) -> float:
         """T(A,B) + T(B,C) + T(C,D) - T(A,D), never below 0 (a stored matrix can break the triangle rule)."""
+        # Example: alone the driver needs T(A,D) = 30 min. With the rider: 6 (to pickup) + 20 (rider on board)
+        # + 8 (to destination) = 34 min. The detour is 34 - 30 = 4 extra minutes.
         return max(0.0, self.ab_min + self.bc_min + self.cd_min - self.ad_min)
 
     def reverse_detour_min(self) -> float:
@@ -281,6 +283,8 @@ def plan_trip(offer: RideOffer, request: RideRequest, model: TravelTimeModel, li
     not. snap_km maps "A", "B", "C", "D" to the straight-line snap distance in km.
     """
     points = {"A": offer.origin, "B": request.pickup, "C": request.dropoff, "D": offer.destination}
+    # "Snapping": each real place is replaced by the nearest of the 259 stored points, because travel times are
+    # known only between stored points.
     snaps = {label: model.nearest(lat, lng) for label, (lat, lng) in points.items()}
     snap_km = {label: snap.snap_km for label, snap in snaps.items()}
     for label in ("A", "B", "C", "D"):
@@ -288,6 +292,7 @@ def plan_trip(offer: RideOffer, request: RideRequest, model: TravelTimeModel, li
             reason = unsupported_message(snaps[label].snap_km, limits.max_snap_km)
             return None, snap_km, f"{_point_name(label)}: {reason[0].lower()}{reason[1:]}"
     a, b, c, d = (snaps[label].point_id for label in ("A", "B", "C", "D"))
+    # Read the seven times once. AC, CB and BD are only needed to test the wrong order (direction rule).
     plan = TripPlan(a_id=a, b_id=b, c_id=c, d_id=d, snap_km=snap_km,
                     ab_min=model.minutes(a, b), bc_min=model.minutes(b, c), cd_min=model.minutes(c, d),
                     ad_min=model.minutes(a, d), ac_min=model.minutes(a, c), cb_min=model.minutes(c, b),
@@ -328,6 +333,7 @@ def direction_valid(plan: TripPlan) -> ConstraintResult:
     the requested order is valid, because it is not worse.
     """
     name = "direction_valid"
+    # If dropping the rider BEFORE picking them up would be cheaper, the rider is going the other way.
     forward, reverse = plan.detour_min(), plan.reverse_detour_min()
     if forward > reverse + EPSILON_MIN:
         return ConstraintResult(name, False, forward, reverse,
@@ -359,8 +365,8 @@ def arrival_time_ok(plan: TripPlan, offer: RideOffer, request: RideRequest, limi
     if request.wanted is None:
         return ConstraintResult(name, True, None, limits.max_time_gap_min,
                                 "No wanted time was given, so the time rule does not apply.")
-    gap = minutes_between(request.wanted, arrival)
-    if abs(gap) > limits.max_time_gap_min + EPSILON_MIN:
+    gap = minutes_between(request.wanted, arrival)     # e.g. wanted 08:00, arrival 08:06 -> gap = +6 (late)
+    if abs(gap) > limits.max_time_gap_min + EPSILON_MIN:    # both too early and too late are refused
         when = "after" if gap > 0 else "before"
         return ConstraintResult(name, False, gap, limits.max_time_gap_min,
                                 f"The driver would reach the pickup {format_minutes(abs(gap))} minutes {when} "
@@ -408,7 +414,7 @@ def _cheap_results(offer: RideOffer, request: RideRequest, limits: Limits, block
 
 
 def _travel_results(plan: TripPlan, offer: RideOffer, request: RideRequest, limits: Limits):
-    """Constraints 7 to 11, in order."""
+    """Constraints 7 to 12, in order."""
     yield pickup_dropoff_distinct(plan)
     yield direction_valid(plan)
     yield detour_within_limit(plan, limits)
@@ -423,10 +429,11 @@ def check_all(offer: RideOffer, request: RideRequest, model: TravelTimeModel, li
 
     Used to explain a decision in full. For fast filtering use first_violation.
     """
-    results = list(_cheap_results(offer, request, limits, blocked))
+    results = list(_cheap_results(offer, request, limits, blocked))            # constraints 1-5
     plan, snap_km, unsupported = plan_trip(offer, request, model, limits)
-    results.append(locations_supported(snap_km, unsupported, limits))
+    results.append(locations_supported(snap_km, unsupported, limits))           # constraint 6
     if plan is None:
+        # Without supported points there are no travel times, so 7-12 cannot be evaluated at all.
         results.extend(ConstraintResult(name, False, reason=NOT_CHECKED_REASON, checked=False)
                        for name in TRAVEL_CONSTRAINTS)
         derived = {}
@@ -439,6 +446,7 @@ def check_all(offer: RideOffer, request: RideRequest, model: TravelTimeModel, li
             "gap_min": None if request.wanted is None else minutes_between(request.wanted, arrival),
             "driver_trip_min": plan.driver_trip_min(),
         }
+    # Feasible only if NOTHING failed: one failed constraint is enough to remove the ride from the domain.
     violated = tuple(r.name for r in results if r.checked and not r.satisfied)
     return FeasibilityReport(feasible=not violated and plan is not None, results=tuple(results),
                              violated=violated, snap_km=snap_km, **derived)
@@ -452,7 +460,7 @@ def first_violation(offer: RideOffer, request: RideRequest, model: TravelTimeMod
     """
     for result in _cheap_results(offer, request, limits, blocked):
         if not result.satisfied:
-            return result
+            return result                # stop early: no need to read any travel time
     plan, snap_km, unsupported = plan_trip(offer, request, model, limits)
     if plan is None:
         return locations_supported(snap_km, unsupported, limits)

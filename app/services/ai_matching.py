@@ -205,17 +205,19 @@ def evidence_for(passenger: User, passenger_interests: list, ride: Ride, report:
                  plan: c.TripPlan, wanted: Optional[datetime]) -> tuple[dict, list]:
     """The model's evidence for one feasible pair, and the shared interest names (for the page).
     Anything unknown is None, so the model skips it."""
+    # The 7 evidence variables the Naive Bayes model was trained on, computed from real database rows.
     driver_names = ride_interest_names(ride)
-    mine = {n.casefold() for n in passenger_interests}
+    mine = {n.casefold() for n in passenger_interests}      # casefold: "Football" and "football" are the same
     shared = sorted((n for n in driver_names if n.casefold() in mine), key=str.casefold)
     evidence = {
+        # None (not 0) when someone has no interests listed: unknown is skipped, never counted as "nothing shared".
         "shared_interest_count": len(shared) if passenger_interests and driver_names else None,
         "jaccard": (len(shared) / len(mine | {n.casefold() for n in driver_names})
                     if passenger_interests and driver_names else None),
-        "detour_min": report.detour_min,
+        "detour_min": report.detour_min,                       # from the constraint check (constraint 9)
         "arrival_gap_min": report.gap_min,
         "arrival_gap_abs_min": None if wanted is None else abs(report.gap_min),
-        "peak_flag": int(pricing.is_peak(report.arrival, current_app.config["PRICING"])),
+        "peak_flag": int(pricing.is_peak(report.arrival, current_app.config["PRICING"])),   # same rule as fares
         "conversation_pair": conversation_pair(passenger.conversation_preference, effective_conversation(ride)),
         "education_match": education_match(passenger, ride.driver),
         "ride_distance_km": travel_model().km(plan.b_id, plan.c_id),
@@ -232,9 +234,10 @@ def reason_items(prediction: nb.Prediction, params: dict) -> list[tuple]:
 
 def scored(ride: Ride, passenger: User, passenger_interests: list, report: c.FeasibilityReport,
            plan: c.TripPlan, wanted: Optional[datetime]) -> dict:
-    params = model_params()
+    # Stage 2 of the matching: only called for a pair that passed all 12 constraints.
+    params = model_params()                                     # the frozen Naive Bayes numbers
     evidence, shared = evidence_for(passenger, passenger_interests, ride, report, plan, wanted)
-    prediction = nb.predict(params, evidence)
+    prediction = nb.predict(params, evidence)                   # probability of a good trip + reasons
     return {"ride": ride, "score": nb.match_percentage(prediction), "probability": prediction.probability,
             "reasons": list(prediction.reasons), "reason_items": reason_items(prediction, params),
             "shared_interests": shared, "contributions": prediction.contributions, "report": report,
@@ -246,6 +249,7 @@ def scored(ride: Ride, passenger: User, passenger_interests: list, report: c.Fea
 
 def check_pair(ride: Ride, passenger: User, pickup: tuple, dropoff: tuple, wanted: Optional[datetime], now: datetime):
     """(report, plan, first failed constraint or None) for one ride and one passenger's points."""
+    # Database rows -> the plain values app/ai/ understands (RideOffer and RideRequest).
     offer = full_offer(ride, now)
     if None in (offer.origin, offer.destination):
         return None, None, c.ConstraintResult("locations_supported", False, None, None, RIDE_WITHOUT_POINTS)
@@ -253,9 +257,12 @@ def check_pair(ride: Ride, passenger: User, pickup: tuple, dropoff: tuple, wante
         return None, None, c.ConstraintResult("locations_supported", False, None, None, NEEDS_POINTS_MESSAGE)
     request = rider_request(passenger, pickup, dropoff, wanted, exclude_ride_id=ride.id)
     blocked = blocked_pairs(passenger.id, [ride.driver_id])
+    # Stage 1 of the matching: all 12 hard constraints.
     report = c.check_all(offer, request, travel_model(), limits_for(ride, now), blocked)
     plan = plan_for(offer, pickup, dropoff)
+    # The first failed rule in order, or None when the ride is feasible.
     failed = next((r for r in report.results if r.checked and not r.satisfied), None)
+    # Ride now adds one more rule: the driver leaves NOW, so the pickup must be at most 15 minutes away.
     if failed is None and ride.mode == "instant" and plan is not None and plan.ab_min > INSTANT_MAX_PICKUP_MIN:
         failed = c.ConstraintResult("instant_pickup_time", False, plan.ab_min, INSTANT_MAX_PICKUP_MIN,
                                     f"The driver is about {round(plan.ab_min)} minutes away; the limit for Ride now "
@@ -278,8 +285,9 @@ def rank_rides(passenger: User, rides, query: SearchQuery, now: datetime) -> lis
     results = []
     for ride in rides:
         report, plan, failed = check_pair(ride, passenger, query.pickup, query.dropoff, query.wanted_time, now)
-        if failed is None and plan is not None:
+        if failed is None and plan is not None:          # infeasible rides are dropped: they are never shown
             results.append(scored(ride, passenger, names, report, plan, query.wanted_time))
+    # Highest probability first; ties go to the earlier departure, then the lower id (always the same order).
     results.sort(key=lambda r: (-r["probability"], r["ride"].departure_time, r["ride"].id))
     return results
 

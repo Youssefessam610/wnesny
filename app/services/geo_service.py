@@ -91,6 +91,22 @@ def _number(value) -> float:
     return number
 
 
+# Places that OpenStreetMap's search does not find by these names (checked 2026-12-16: "Badya University" gives
+# nothing, the university is tagged only "جامعة بادية"). Coordinates are the OpenStreetMap ones. A query matches a
+# place when every word of the query is part of one of its names, so "badya", "badya uni" and "جامعة بادية" all work.
+KNOWN_PLACES = (
+    (("badya university", "جامعة بادية"), "Badya University, 6th of October, Giza", 29.86115, 30.91998),
+    (("badya city", "مدينة بادية", "بادية"), "Badya City, New October, 6th of October, Giza", 29.84998, 30.91385),
+)
+
+
+def known_places(query: str) -> list[dict]:
+    """The KNOWN_PLACES that match the query, in the order listed."""
+    words = query.casefold().split()
+    return [{"label": label, "lat": lat, "lng": lng} for names, label, lat, lng in KNOWN_PLACES
+            if words and any(all(word in name for word in words) for name in names)]
+
+
 def geocode(query: str, limit: int = 5) -> list[dict]:
     """Search for places. Returns [{"label", "lat", "lng"}, ...] (possibly empty)."""
     query = " ".join((query or "").split())
@@ -109,12 +125,18 @@ def geocode(query: str, limit: int = 5) -> list[dict]:
     params = {"q": query, "format": "jsonv2", "limit": limit}
     if countries:
         params["countrycodes"] = countries
+    local = known_places(query)          # our own short list goes first (see KNOWN_PLACES)
     _wait_for_turn("geocoder")
-    data = _fetch_json(f"{current_app.config['GEOCODER_URL'].rstrip('/')}/search?{urlencode(params)}")
+    try:
+        data = _fetch_json(f"{current_app.config['GEOCODER_URL'].rstrip('/')}/search?{urlencode(params)}")
+    except BusinessRuleError:
+        if local:                        # the service is down, but we still know this place
+            return local[:limit]
+        raise
     if not isinstance(data, list):
         raise BusinessRuleError(UNAVAILABLE_MESSAGE)
 
-    results = []
+    results = list(local)
     for item in data:
         try:
             label = str(item["display_name"]).strip()
@@ -123,6 +145,7 @@ def geocode(query: str, limit: int = 5) -> list[dict]:
         except (KeyError, TypeError, ValueError, BusinessRuleError):
             continue  # skip malformed entries instead of failing the whole search
         results.append({"label": label, "lat": lat, "lng": lng})
+    results = results[:limit]
     _cache_set(key, results)
     return results
 

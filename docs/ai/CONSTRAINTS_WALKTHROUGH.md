@@ -69,8 +69,8 @@ Read this with the code open: `app/ai/travel_time.py` and `app/ai/constraints.py
    limit the arrival time is typically off by about 3.7 minutes and the detour by about 7.4, and the rare worst cases
    are much larger. With the 66 points, 1.5 km covers three quarters of the populated areas (22% of the whole box).
 4. **Why does the detour use the matrix, not a straight line?** Roads are not straight. The old straight-line
-   estimate accepted a real 31-minute detour and refused a real 1-minute one (`CONSTRAINTS_VS_CURRENT.md`, cases 3
-   and 4).
+   estimate accepted a real 31-minute detour and refused a real 1-minute one (a comparison made in step B, before the
+   old engine was removed).
 5. **Why is the detour never negative?** If the matrix broke the triangle rule, the formula could go below 0. We
    clamp it at 0. The real matrix has no such case (checked on all triples).
 6. **How is direction decided without a map line?** We compute the detour for pickup-then-drop-off and for

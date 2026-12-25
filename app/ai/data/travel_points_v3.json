@@ -1848,6 +1848,230 @@
    "lng": 31.0038,
    "source": "generated_v3",
    "moved_m": 52.9
+  },
+  {
+   "id": "october_5th_district:0",
+   "zone": "october_5th_district",
+   "lat": 29.94999,
+   "lng": 30.91507,
+   "source": "generated_v3",
+   "moved_m": 6.7
+  },
+  {
+   "id": "october_5th_district:N",
+   "zone": "october_5th_district",
+   "lat": 29.96138,
+   "lng": 30.91527,
+   "source": "generated_v3",
+   "moved_m": 43.3
+  },
+  {
+   "id": "october_5th_district:E",
+   "zone": "october_5th_district",
+   "lat": 29.95,
+   "lng": 30.92849,
+   "source": "generated_v3",
+   "moved_m": 0.1
+  },
+  {
+   "id": "october_5th_district:S",
+   "zone": "october_5th_district",
+   "lat": 29.93832,
+   "lng": 30.91501,
+   "source": "generated_v3",
+   "moved_m": 1.9
+  },
+  {
+   "id": "october_5th_district:W",
+   "zone": "october_5th_district",
+   "lat": 29.95001,
+   "lng": 30.90152,
+   "source": "generated_v3",
+   "moved_m": 1.0
+  },
+  {
+   "id": "october_12th_district:0",
+   "zone": "october_12th_district",
+   "lat": 29.93825,
+   "lng": 30.88649,
+   "source": "generated_v3",
+   "moved_m": 53.5
+  },
+  {
+   "id": "october_12th_district:N",
+   "zone": "october_12th_district",
+   "lat": 29.9495,
+   "lng": 30.88669,
+   "source": "generated_v3",
+   "moved_m": 1.5
+  },
+  {
+   "id": "october_12th_district:E",
+   "zone": "october_12th_district",
+   "lat": 29.9376,
+   "lng": 30.89987,
+   "source": "generated_v3",
+   "moved_m": 38.4
+  },
+  {
+   "id": "october_12th_district:S",
+   "zone": "october_12th_district",
+   "lat": 29.9261,
+   "lng": 30.88671,
+   "source": "generated_v3",
+   "moved_m": 1.9
+  },
+  {
+   "id": "october_12th_district:W",
+   "zone": "october_12th_district",
+   "lat": 29.93772,
+   "lng": 30.87327,
+   "source": "generated_v3",
+   "moved_m": 10.5
+  },
+  {
+   "id": "october_industrial:0",
+   "zone": "october_industrial",
+   "lat": 29.92014,
+   "lng": 30.91022,
+   "source": "generated_v3",
+   "moved_m": 26.1
+  },
+  {
+   "id": "october_industrial:N",
+   "zone": "october_industrial",
+   "lat": 29.93168,
+   "lng": 30.91001,
+   "source": "generated_v3",
+   "moved_m": 1.1
+  },
+  {
+   "id": "october_industrial:E",
+   "zone": "october_industrial",
+   "lat": 29.91991,
+   "lng": 30.92337,
+   "source": "generated_v3",
+   "moved_m": 15.2
+  },
+  {
+   "id": "october_industrial:S",
+   "zone": "october_industrial",
+   "lat": 29.90855,
+   "lng": 30.91038,
+   "source": "generated_v3",
+   "moved_m": 45.6
+  },
+  {
+   "id": "october_industrial:W",
+   "zone": "october_industrial",
+   "lat": 29.91963,
+   "lng": 30.89665,
+   "source": "generated_v3",
+   "moved_m": 42.7
+  },
+  {
+   "id": "ebny_beitak:0",
+   "zone": "ebny_beitak",
+   "lat": 29.90001,
+   "lng": 30.92998,
+   "source": "generated_v3",
+   "moved_m": 2.4
+  },
+  {
+   "id": "ebny_beitak:N",
+   "zone": "ebny_beitak",
+   "lat": 29.91179,
+   "lng": 30.93015,
+   "source": "generated_v3",
+   "moved_m": 18.3
+  },
+  {
+   "id": "ebny_beitak:E",
+   "zone": "ebny_beitak",
+   "lat": 29.89998,
+   "lng": 30.94319,
+   "source": "generated_v3",
+   "moved_m": 29.1
+  },
+  {
+   "id": "ebny_beitak:S",
+   "zone": "ebny_beitak",
+   "lat": 29.88833,
+   "lng": 30.93001,
+   "source": "generated_v3",
+   "moved_m": 2.2
+  },
+  {
+   "id": "ebny_beitak:W",
+   "zone": "ebny_beitak",
+   "lat": 29.89999,
+   "lng": 30.9165,
+   "source": "generated_v3",
+   "moved_m": 1.6
+  },
+  {
+   "id": "new_october:0",
+   "zone": "new_october",
+   "lat": 29.88499,
+   "lng": 30.90498,
+   "source": "generated_v3",
+   "moved_m": 2.5
+  },
+  {
+   "id": "new_october:N",
+   "zone": "new_october",
+   "lat": 29.8965,
+   "lng": 30.90511,
+   "source": "generated_v3",
+   "moved_m": 23.5
+  },
+  {
+   "id": "new_october:E",
+   "zone": "new_october",
+   "lat": 29.88519,
+   "lng": 30.91836,
+   "source": "generated_v3",
+   "moved_m": 24.3
+  },
+  {
+   "id": "new_october:S",
+   "zone": "new_october",
+   "lat": 29.87414,
+   "lng": 30.90468,
+   "source": "generated_v3",
+   "moved_m": 97.5
+  },
+  {
+   "id": "new_october:W",
+   "zone": "new_october",
+   "lat": 29.88491,
+   "lng": 30.89132,
+   "source": "generated_v3",
+   "moved_m": 21.5
+  },
+  {
+   "id": "badya_university:0",
+   "zone": "badya_university",
+   "lat": 29.86115,
+   "lng": 30.91998,
+   "source": "generated_v3",
+   "moved_m": 0.1
+  },
+  {
+   "id": "badya_university:S",
+   "zone": "badya_university",
+   "lat": 29.84954,
+   "lng": 30.91996,
+   "source": "generated_v3",
+   "moved_m": 8.9
+  },
+  {
+   "id": "badya_university:W",
+   "zone": "badya_university",
+   "lat": 29.86094,
+   "lng": 30.90615,
+   "source": "generated_v3",
+   "moved_m": 41.2
   }
  ]
 }

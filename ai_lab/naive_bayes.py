@@ -56,10 +56,13 @@ def likelihood_table(spec: dict, labels: pd.Series, good: pd.Series, alpha: floa
     present = labels.notna()
     k = len(spec["levels"])
     table = dict(spec)
+    # "Training" Naive Bayes is just COUNTING: for each class (good / not good), how often does each bin appear?
     for outcome, key in ((1, "good"), (0, "not_good")):
-        in_class = labels[present & (good == outcome)]
+        in_class = labels[present & (good == outcome)]       # the rows of this class where the value is known
         n = len(in_class)
-        counts = in_class.value_counts()
+        counts = in_class.value_counts()     # e.g. how many good trips had 0, 1, 2 or 3+ shared interests
+        # Laplace smoothing (alpha = 0.5): add alpha to every count so no bin gets probability exactly 0,
+        # which would make log(0) = minus infinity and wipe out all the other evidence.
         table[f"p_{key}"] = {level: (int(counts.get(level, 0)) + alpha) / (n + alpha * k) for level in spec["levels"]}
         table[f"floor_{key}"] = alpha / (n + alpha * k)        # for a bin never seen in training
     return table
@@ -67,11 +70,12 @@ def likelihood_table(spec: dict, labels: pd.Series, good: pd.Series, alpha: floa
 
 def train(train_rows: pd.DataFrame, variables: list[str], alpha: float, meta: dict) -> dict:
     """The full parameter dictionary (with its checksum) for the given evidence variables."""
-    good = train_rows["good"]
+    good = train_rows["good"]                                # the target: 1 = rating 4 or 5, 0 otherwise
     tables = {}
-    for name in variables:
+    for name in variables:                                   # one likelihood table per evidence variable
         spec = fit_spec(name, train_rows[name])
         tables[name] = likelihood_table(spec, labels_of(spec, train_rows[name]), good, alpha)
+    # prior_good = share of good trips in training (0.6255); the checksum lets the app refuse an edited file.
     params = {"format": app_nb.FORMAT, "protocol_version": mc.PROTOCOL_VERSION, **meta, "alpha": alpha,
               "evidence": list(variables), "prior_good": float(good.mean()), "variables": tables,
               "explanation_threshold": mc.EXPLANATION_THRESHOLD}

@@ -12,7 +12,7 @@ flowchart TD
     Services["Service layer<br/>app/services/ (rides, requests, Ride now, trips,<br/>fares, payments, chat, reviews, blocks and reports)"]
     Matching["AI matching service<br/>app/services/ai_matching.py"]
     AI["Pure AI modules app/ai/<br/>constraints, travel_time, naive_bayes,<br/>nb_explanations, csp (lab only)"]
-    Params[("Frozen AI data app/ai/data/<br/>NB parameters with checksum,<br/>231-point travel-time matrix")]
+    Params[("Frozen AI data app/ai/data/<br/>NB parameters with checksum,<br/>259-point travel-time matrix")]
     Models["SQLAlchemy models<br/>app/models/ (15 tables)"]
     DB[("SQLite (dev and tests)<br/>PostgreSQL-compatible schema,<br/>Alembic migrations")]
     Ext["External services<br/>OpenStreetMap tiles, Nominatim (search),<br/>OSRM (street routes)"]
@@ -41,7 +41,7 @@ flowchart TD
 | Authentication and protection | Login and sessions, CSRF token on every unsafe request, rate limits on Ride now, admin check on the server |
 | Service layer | Transactional business rules: ride and request life cycle, Ride now dispatch, trip steps with PIN, fares, simulated payments, chat, reviews, blocks, reports, notifications |
 | AI matching service | Turns database rows into constraint inputs and Naive Bayes evidence, ranks rides and drivers, returns reasons |
-| AI modules | 12 hard constraints, travel-time model on 231 points, Naive Bayes, CSP batch solver; no Flask and no database |
+| AI modules | 12 hard constraints, travel-time model on 259 points, Naive Bayes, CSP batch solver; no Flask and no database |
 | Models and migrations | Tables, constraints, indexes, relationships; schema changes through Alembic |
 | Offline lab | Simulated data, train/validation/test splits, baselines, the one-time test run, the statistics notebook |
 

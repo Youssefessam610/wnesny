@@ -236,7 +236,7 @@ classDiagram
     }
     class TravelTimeModel {
         <<app.ai.travel_time>>
-        +snap to 231 stored points
+        +snap to 259 stored points
         +leg minutes between points
     }
     class naive_bayes {

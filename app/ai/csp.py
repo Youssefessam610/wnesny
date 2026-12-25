@@ -116,10 +116,13 @@ def greedy(instance: Instance) -> dict:
     """Take pairs by descending probability (ties: ride id, then rider id), skipping a pair whose rider is matched or
     that conflicts with a pair already taken. Never breaks a constraint."""
     domains = initial_domains(instance)
+    # All (rider, ride) pairs in one list, best probability first.
     pairs = sorted((c for r in domains for c in domains[r]), key=lambda c: (-c.probability, c.ride_id, c.rider_id))
-    assignment = {r: UNMATCHED for r in domains}
+    assignment = {r: UNMATCHED for r in domains}      # everyone starts unmatched
     taken = []
     for c in pairs:
+        # Take the pair only if the rider is still free AND it does not clash with anything already taken.
+        # Greedy never looks back, so an early choice can block a better overall answer: the search fixes that.
         if assignment[c.rider_id] is None and not any(conflict(c, t) for t in taken):
             assignment[c.rider_id] = c
             taken.append(c)
@@ -133,8 +136,9 @@ class Search:
     """Backtracking with MRV, forward checking and branch and bound. State lives here so the core stays short."""
 
     def __init__(self, instance: Instance, node_limit: int, trace: bool):
-        self.domains = initial_domains(instance)
+        self.domains = initial_domains(instance)                       # each rider's possible rides
         self.node_limit, self.nodes, self.stopped = node_limit, 0, False
+        # The "incumbent": the best answer known so far. Starting from greedy means we can only improve on it.
         self.best = greedy(instance)
         self.best_score = score(self.best)
         self.events = [] if trace else None
@@ -157,8 +161,8 @@ class Search:
         - each remaining ride gets at most one rider, worth at most its best remaining candidate.
         So: extra matches <= min(open riders, distinct rides), extra probability <= the smaller of the two sums.
         The true best of the branch can never be higher, so pruning on it never loses the optimum."""
-        matched, total = score(assignment)
-        open_riders = [r for r in domains if r not in assignment and domains[r]]
+        matched, total = score(assignment)                           # what is already decided in this branch
+        open_riders = [r for r in domains if r not in assignment and domains[r]]   # riders still to decide
         best_of_ride = {}
         for rider in open_riders:
             for c in domains[rider]:
@@ -184,16 +188,18 @@ class Search:
         return reduced
 
     def search(self, assignment: dict, domains: dict) -> None:
+        # Base case: every rider has a value (a ride or UNMATCHED). Keep it if it beats the best so far.
         if len(assignment) == len(domains):
             if better(score(assignment), self.best_score):
                 self.best, self.best_score = dict(assignment), score(assignment)
                 self.log("new_best", f"New best: {self.best_score[0]} matched, total {self.best_score[1]:.2f}.")
             return
+        # Branch and bound: even in the most optimistic case this branch cannot win, so do not explore it.
         if not better(self.bound(assignment, domains), self.best_score):
             self.log("prune", "Bound: this branch cannot beat the best solution; prune.")
             return
-        rider = self.choose_rider(assignment, domains)
-        for value in domains[rider] + [UNMATCHED]:
+        rider = self.choose_rider(assignment, domains)     # MRV: the most constrained rider first
+        for value in domains[rider] + [UNMATCHED]:         # best ride first; "unmatched" is tried last
             if self.nodes >= self.node_limit:
                 self.stopped = True
                 self.log("limit", "Node limit reached; keep the best solution found so far.")
@@ -201,10 +207,11 @@ class Search:
             self.nodes += 1
             self.log("try", f"Try rider {rider} with ride {value.ride_id} (p = {value.probability:.2f})."
                      if value else f"Try rider {rider} unmatched.")
-            assignment[rider] = value
+            assignment[rider] = value                                   # 1) make the choice
+            # 2) forward checking: remove now-impossible rides from the other riders' domains
             next_domains = domains if value is None else self.forward_check(value, domains, assignment)
-            self.search(assignment, next_domains)
-            del assignment[rider]
+            self.search(assignment, next_domains)                       # 3) go deeper (recursion)
+            del assignment[rider]                                       # 4) undo the choice = backtrack
             self.log("backtrack", f"Back from rider {rider}: try its next option.")
             if self.stopped:
                 return

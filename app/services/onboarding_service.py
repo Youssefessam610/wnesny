@@ -123,10 +123,6 @@ def skip(user: User) -> None:
         db.session.commit()
 
 
-def needs_onboarding(user: User | None) -> bool:
-    return user is not None and getattr(user, "onboarding_status", "x") is None
-
-
 def pending_suggestions(user: User) -> list[InterestSuggestion]:
     return list(db.session.scalars(select(InterestSuggestion).where(
         InterestSuggestion.user_id == user.id, InterestSuggestion.status == "suggested")

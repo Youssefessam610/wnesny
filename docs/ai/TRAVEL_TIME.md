@@ -8,8 +8,8 @@ the code on the stored files.
 
 | What | Path | Used by |
 |---|---|---|
-| 231 points: the 66 v2 points first (same ids, order and coordinates), then 165 points for 41 more Cairo and Giza areas | `app/ai/data/travel_points_v3.json` | the site |
-| Directed minutes and km, 231 × 231; the 66 × 66 part copied unchanged from v2 | `app/ai/data/travel_matrix_v3.json` | the site |
+| 259 points: the 66 v2 points first (same ids, order and coordinates), then 165 points for 41 more Cairo and Giza areas, then 28 points for 7 areas from 6th of October to Badya (added 2026-12-16 with `--extend`) | `app/ai/data/travel_points_v3.json` | the site |
+| Directed minutes and km, 259 × 259; the 66 × 66 part copied unchanged from v2, and the 231 × 231 part unchanged by the Badya extension | `app/ai/data/travel_matrix_v3.json` | the site |
 | Date, server, the areas, validation, SHA-256 checksums | `app/ai/data/travel_matrix_v3.meta.json` | tests |
 
 - Built by `tools/build_travel_matrix_v3.py` (`EXTRA_AREAS`): each area's centre and a ring of four points at

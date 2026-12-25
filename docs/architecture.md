@@ -14,7 +14,7 @@ design decisions behind them. The diagram is in [diagrams/architecture.md](diagr
 | `app/models/` | 15 tables: columns, `CHECK` constraints, indexes, relationships. |
 | `app/routes/` | Flask blueprints. They parse the request, call a service and render a page or return JSON; they never change rows directly. |
 | `app/services/` | The business rules, one module per area (rides, requests, Ride now, trips, fares, payments, chat, reviews, blocks and reports, notifications, onboarding) and `ai_matching.py`, which connects the database to the AI. |
-| `app/ai/` | Pure Python, no Flask and no database: the 12 hard constraints, the travel-time model on 231 stored points, Naive Bayes with its explanations, and the CSP batch solver used only in the lab. Frozen parameters and matrices are in `app/ai/data/`. |
+| `app/ai/` | Pure Python, no Flask and no database: the 12 hard constraints, the travel-time model on 259 stored points, Naive Bayes with its explanations, and the CSP batch solver used only in the lab. Frozen parameters and matrices are in `app/ai/data/`. |
 | `app/cli.py` | `flask` commands: `seed-interests`, `load-zones`, `seed-demo`, `refresh-demo`, `clear-demo`, `make-admin`. Demo commands refuse to run under the production configuration. |
 | `migrations/` | Alembic. The schema is changed only through migrations, never with `db.create_all()` on a real database. |
 | `ai_lab/`, `simulation/`, `evaluation/`, `notebooks/` | Offline work: simulated data, training and the one-time test evaluation, the fare and interest experiments, and the statistical analysis. |

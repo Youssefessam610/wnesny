@@ -248,9 +248,9 @@ The old weighted engine is retired. The site never imports it; its pure scoring 
 
 - **Two steps: hard constraints, then ranking.** `ai_matching.check_pair` runs the 12 constraints of
   `app/ai/constraints.check_all` (docs/ai/CONSTRAINTS.md) on the ride A -> D and the passenger's B -> C, snapped to the
-  supported points of the travel-time model (`app/ai/travel_time.py`, `app/ai/data/`). The site reads **v3** (231
-  points: the 66 v2 points and their times unchanged, plus 41 more Cairo and Giza areas such as Shubra, El Matareya,
-  Imbaba, Faisal, Helwan, El Rehab and Madinaty, listed in `EXTRA_AREAS` and built by
+  supported points of the travel-time model (`app/ai/travel_time.py`, `app/ai/data/`). The site reads **v3** (259
+  points: the 66 v2 points and their times unchanged, plus 48 more Cairo and Giza areas such as Shubra, El Matareya,
+  Imbaba, Faisal, Helwan, El Rehab, Madinaty and Badya, listed in `EXTRA_AREAS` and built by
   `tools/build_travel_matrix_v3.py`); the frozen evaluation in `ai_lab/` keeps reading v2. Every map picker shades
   the covered area (`ai_matching.coverage()` in `map_config`) and warns at once when a point is outside it. A ride that breaks any of
   them is not shown and cannot be requested; the first broken rule's plain sentence is the reason.

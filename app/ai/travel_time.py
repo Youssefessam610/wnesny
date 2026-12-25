@@ -98,6 +98,7 @@ def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 
     Used ONLY to find the nearest stored point. Travel times never come from a straight line.
     """
+    # The haversine formula: the distance along the Earth's surface between two latitude/longitude points.
     phi1, phi2 = math.radians(lat1), math.radians(lat2)
     d_phi = math.radians(lat2 - lat1)
     d_lambda = math.radians(lng2 - lng1)
@@ -160,6 +161,8 @@ class TravelTimeModel:
         ids = [p["id"] for p in point_rows]
         if matrix["point_ids"] != ids:
             raise ValueError("The point file and the matrix file list different points.")
+        # Row i = from point i, column j = to point j. The matrix is DIRECTED: A->B can differ from B->A
+        # (one-way streets, U-turns), so both directions are stored. The diagonal (a point to itself) is skipped.
         pairs = {(a, b): (matrix["minutes"][i][j], matrix["km"][i][j])
                  for i, a in enumerate(ids) for j, b in enumerate(ids) if i != j}
         return cls.from_data([(p["id"], p["lat"], p["lng"]) for p in point_rows], pairs)

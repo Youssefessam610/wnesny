@@ -1,14 +1,15 @@
 {
  "version": 3,
- "created_utc": "2026-11-29T17:29:50+00:00",
+ "created_utc": "2026-12-16T16:16:25+00:00",
  "server": "https://router.project-osrm.org",
  "osrm_data_version": null,
  "profile": "driving",
- "requests_this_run": 0,
+ "requests_this_run": 50,
  "block_size": 20,
- "point_count": 231,
+ "point_count": 259,
  "v2_points_copied": 66,
- "new_points": 165,
+ "new_points": 193,
+ "extended_from_v3": 231,
  "extra_areas": [
   {
    "zone": "matareya",
@@ -255,25 +256,67 @@
    "label": "Smart Village",
    "lat": 30.071,
    "lng": 31.017
+  },
+  {
+   "zone": "october_5th_district",
+   "label": "6th of October, 5th District",
+   "lat": 29.95,
+   "lng": 30.915
+  },
+  {
+   "zone": "october_12th_district",
+   "label": "6th of October, 12th District",
+   "lat": 29.9378,
+   "lng": 30.8867
+  },
+  {
+   "zone": "october_industrial",
+   "label": "6th of October, 6th District",
+   "lat": 29.92,
+   "lng": 30.91
+  },
+  {
+   "zone": "ebny_beitak",
+   "label": "Ebny Beitak",
+   "lat": 29.9,
+   "lng": 30.93
+  },
+  {
+   "zone": "new_october",
+   "label": "New October",
+   "lat": 29.885,
+   "lng": 30.905
+  },
+  {
+   "zone": "badya_university",
+   "label": "Badya University",
+   "lat": 29.86115,
+   "lng": 30.91998
+  },
+  {
+   "zone": "badya",
+   "label": "Badya City",
+   "lat": 29.85,
+   "lng": 30.914
   }
  ],
- "v2_part": "copied unchanged from travel_matrix_v2.json",
+ "v2_part": "copied unchanged from travel_matrix_v2.json; the first 231 points copied unchanged from the previous v3",
  "ring_radius_km": 1.3,
  "min_spacing_km": 0.6,
  "max_move_m": 150.0,
  "validation": {
   "ok": true,
-  "points": 231,
-  "pairs": 53130,
+  "points": 259,
+  "pairs": 66822,
   "missing": 0,
   "negative": 0,
   "bad_diagonal": 0,
   "zero_minutes_off_diagonal": 0,
   "triangle_violations_over_5_percent": 2,
-  "triangle_triples_checked": 12166770
+  "triangle_triples_checked": 17173254
  },
  "sha256": {
-  "travel_points_v3.json": "9f31c97ac9c029c6798f2981cd3ef1fa746ab8ae2722c65ec938984c123f9aea",
-  "travel_matrix_v3.json": "8c11f8fa303e3387ea56bbf7308a1bba7f875074f2ee2589ba7405d3b33ab06a"
+  "travel_points_v3.json": "a4006bdafaea8d8f89a0d71113deaff01300627b25803f9e999819fb6b45445a",
+  "travel_matrix_v3.json": "fc65099fcc8ca253c9bbd651a9e70c897febdb289c32169bbf3c64ff7d008e7a"
  }
 }

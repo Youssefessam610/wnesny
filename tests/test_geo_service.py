@@ -315,3 +315,33 @@ def test_routing_has_its_own_rate_limit(app, fake_urlopen, monkeypatch):
     geo_service.get_route(30, 31, 30.2, 31.2)  # same service, same instant: waits
 
     assert sleeps == [1.0]
+
+
+# ---- Places OpenStreetMap's search does not find by name (KNOWN_PLACES) ---------------------------------------
+
+
+@pytest.mark.parametrize("query", ["Badya University", "badya uni", "جامعة بادية"])
+def test_badya_university_is_found_even_when_the_service_finds_nothing(app, fake_urlopen, query):
+    fake_urlopen(lambda url: [])
+    results = geo_service.geocode(query)
+    assert results[0]["label"].startswith("Badya University")
+    assert (results[0]["lat"], results[0]["lng"]) == (29.86115, 30.91998)
+
+
+def test_known_places_come_first_and_the_service_results_follow(app, fake_urlopen):
+    fake_urlopen(lambda url: NOMINATIM_RESULTS)
+    results = geo_service.geocode("Badya")
+    assert [r["label"].split(",")[0] for r in results[:2]] == ["Badya University", "Badya City"]
+    assert len(results) > 2
+
+
+def test_known_place_still_found_when_the_service_is_down(app, fake_urlopen):
+    def broken(url):
+        raise URLError("down")
+    fake_urlopen(broken)
+    assert geo_service.geocode("Badya University")[0]["label"].startswith("Badya University")
+
+
+def test_unrelated_queries_get_no_known_place(app, fake_urlopen):
+    fake_urlopen(lambda url: [])
+    assert geo_service.geocode("Cairo University") == []

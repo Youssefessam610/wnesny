@@ -1,7 +1,7 @@
 # Wnesny AI design: CSP assignment and Naive Bayes ranking
 
 Status: design only, written 2026-11-28, before any code or result exists. Read `docs/ai/AUDIT.md` first: it lists
-what the current code does. Decisions still open are in `docs/ai/OPEN_QUESTIONS.md`.
+what the code did at that time. The open questions listed then have all been decided since.
 
 ---
 
@@ -237,7 +237,7 @@ time is fine. Report how many pairs were dropped for this reason.
 4. The ETA definition (`t0 + T(A,B)`) replaces the departure-time comparison in `hard_filter_reason`.
 5. When OSRM fails at request time, decide whether the request is refused or sent as "unverified" (today: sent).
 
-This choice is yours: see `OPEN_QUESTIONS.md`, questions 1 to 3.
+Decided: the stored matrix, with clicks snapped to the nearest point (see `TRAVEL_TIME.md`).
 
 ---
 

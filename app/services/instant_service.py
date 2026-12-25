@@ -246,6 +246,7 @@ def request_now(passenger: User, pickup_text, pickup_lat, pickup_lng, dropoff_te
     if _active_instant_request(passenger) is not None:
         raise BusinessRuleError("You already have an active Ride now request.")
     points = {"pickup_text": pickup_text, "pickup": (p_lat, p_lng), "dropoff_text": dropoff_text, "dropoff": (d_lat, d_lng)}
+    # Online drivers ranked by the AI matcher (constraints + Naive Bayes + pickup within 15 minutes), best first.
     candidates = find_candidates(passenger, points["pickup"], points["dropoff"])
     if not candidates:
         raise BusinessRuleError(f"{NO_DRIVERS_MESSAGE} {no_driver_reason(passenger, points['pickup'])}")
@@ -256,6 +257,7 @@ def request_now(passenger: User, pickup_text, pickup_lat, pickup_lng, dropoff_te
     if quote_id not in (None, ""):
         claimed = fare_service.claim_quote(quote_id, passenger, None, points["pickup"], points["dropoff"])
     try:
+        # The request goes to ONE driver only: the best match. It has a countdown (offer_expires_at).
         return _offer(passenger, candidates[0], points, cancel_previous=stale, claimed_quote=claimed,
                       unpriced=unpriced and claimed is None)
     except Exception:
@@ -298,12 +300,16 @@ def advance_dispatch(request_id: int, passenger: User) -> RideRequest:
 
     Returns the passenger's current instant request (possibly a new one).
     """
+    # Called every time the passenger's page asks for the status. "Idempotent" means calling it twice in a row
+    # does no more than calling it once, so the page can poll safely.
     current = _latest_in_chain(_own_instant_request(request_id, passenger))
     expired = current.status == "pending" and current.offer_expires_at is not None \
         and current.offer_expires_at <= local_now()
     if not (expired or current.status == "rejected" or _driver_went_offline(current)):
         return current  # still waiting, accepted, withdrawn, or a newer offer is already pending: nothing to do
 
+    # The current driver did not take the trip (time ran out, rejected, or went offline): try the NEXT driver,
+    # but only a limited number of times within the search window.
     window_start = local_now() - timedelta(minutes=_cfg("INSTANT_SEARCH_WINDOW_MIN"))
     recent = db.session.scalars(select(RideRequest).where(
         RideRequest.passenger_id == passenger.id, RideRequest.is_instant.is_(True),
@@ -314,7 +320,7 @@ def advance_dispatch(request_id: int, passenger: User) -> RideRequest:
 
     points = {"pickup_text": current.pickup_text, "pickup": (current.pickup_lat, current.pickup_lng),
               "dropoff_text": current.dropoff_text, "dropoff": (current.dropoff_lat, current.dropoff_lng)}
-    tried_drivers = {r.ride.driver_id for r in recent}
+    tried_drivers = {r.ride.driver_id for r in recent}     # never ask the same driver twice in one search
     candidates = find_candidates(passenger, points["pickup"], points["dropoff"], exclude_driver_ids=tried_drivers)
     if not candidates:
         return current  # nobody left: the expired offer stays as it is and the status says "no_driver"

@@ -82,7 +82,20 @@ EXTRA_AREAS = (
     ("hawamdeya", "El Hawamdeya", 29.90000, 31.25800),
     ("hadayek_el_ahram", "Hadayek El Ahram", 29.96500, 31.09000),
     ("smart_village", "Smart Village", 30.07100, 31.01700),
+    # South-west of 6th of October, down to Badya (added 2026-12-16 with --extend; centres from OpenStreetMap)
+    ("october_5th_district", "6th of October, 5th District", 29.95000, 30.91500),
+    ("october_12th_district", "6th of October, 12th District", 29.93780, 30.88670),   # Ahram Canadian University
+    ("october_industrial", "6th of October, 6th District", 29.92000, 30.91000),
+    ("ebny_beitak", "Ebny Beitak", 29.90000, 30.93000),
+    ("new_october", "New October", 29.88500, 30.90500),
+    ("badya_university", "Badya University", 29.86115, 30.91998),
+    ("badya", "Badya City", 29.85000, 30.91400),
 )
+
+
+# Candidates removed by hand after looking at their routes (checked 2026-12-16):
+# badya:E lies on a one-way road: leaving it takes 4 km, but reaching it from 0.7 km away takes 29 km.
+EXCLUDED_POINTS = frozenset({"badya:E"})
 
 
 def load_v2() -> tuple[list, list, list]:
@@ -95,10 +108,23 @@ def load_v2() -> tuple[list, list, list]:
     return kept, matrix["minutes"], matrix["km"]
 
 
-def extra_candidates() -> list[tuple[str, str, float, float]]:
-    """(id, zone, lat, lng): each area's centre, then its ring, in a fixed order."""
+def load_v3() -> tuple[list, list, list]:
+    """(points, minutes, km) of the current v3, exactly as stored (the base for --extend)."""
+    points = json.loads(POINTS_FILE.read_text(encoding="utf-8"))["points"]
+    matrix = json.loads(MATRIX_FILE.read_text(encoding="utf-8"))
+    if matrix["point_ids"] != [p["id"] for p in points]:
+        raise SystemExit("travel_points_v3.json and travel_matrix_v3.json disagree: stop.")
+    kept = [v2b.TravelPoint(p["id"], p["zone"], p["lat"], p["lng"], p["source"], p["moved_m"]) for p in points]
+    return kept, matrix["minutes"], matrix["km"]
+
+
+def extra_candidates(skip_zones: frozenset = frozenset()) -> list[tuple[str, str, float, float]]:
+    """(id, zone, lat, lng): each area's centre, then its ring, in a fixed order. Areas in skip_zones are left out
+    (with --extend: the areas the current v3 already has)."""
     found = []
     for slug, _, lat, lng in EXTRA_AREAS:
+        if slug in skip_zones:
+            continue
         found.append((f"{slug}:0", slug, lat, lng))
         for label, bearing in v2b.BEARINGS:
             c_lat, c_lng = v2b.destination_point(lat, lng, bearing, v2b.RING_RADIUS_KM)
@@ -106,11 +132,15 @@ def extra_candidates() -> list[tuple[str, str, float, float]]:
     return found
 
 
-def select_points(base: list, nearest: v2b.NearestFn, log: Callable[[str], None] = print) -> list:
+def select_points(base: list, nearest: v2b.NearestFn, log: Callable[[str], None] = print,
+                  skip_zones: frozenset = frozenset()) -> list:
     """v2 points, then every extra candidate that passes the spacing check, moves at most MAX_MOVE_M onto a road,
     and still passes the spacing check after the move (same rules as v2)."""
     kept = list(base)
-    for point_id, zone, lat, lng in extra_candidates():
+    for point_id, zone, lat, lng in extra_candidates(skip_zones):
+        if point_id in EXCLUDED_POINTS:
+            log(f"drop {point_id}: excluded by hand (see EXCLUDED_POINTS)")
+            continue
         clash = v2b.too_close(lat, lng, kept)
         if clash:
             log(f"drop {point_id}: closer than {v2b.MIN_SPACING_KM} km to {clash}")
@@ -177,13 +207,16 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="print the plan and stop (no network)")
     parser.add_argument("--server", default=os.environ.get("ROUTING_URL", v2b.DEFAULT_SERVER))
     parser.add_argument("--block-size", type=int, default=v2b.BLOCK_SIZE)
+    parser.add_argument("--extend", action="store_true",
+                        help="keep the current v3 exactly (copied) and add only the areas it does not have yet")
     args = parser.parse_args(argv)
 
-    base, old_minutes, old_km = load_v2()
-    candidates = extra_candidates()
+    base, old_minutes, old_km = load_v3() if args.extend else load_v2()
+    skip = frozenset(p.zone for p in base) if args.extend else frozenset()
+    candidates = extra_candidates(skip)
     upper = len(base) + len(candidates)
     requests = len(candidates) + len(new_blocks(len(base), upper, args.block_size))
-    print(f"Plan: {len(base)} v2 points kept as they are, up to {len(candidates)} new points; at most {requests} "
+    print(f"Plan: {len(base)} {'v3' if args.extend else 'v2'} points kept as they are, up to {len(candidates)} new points; at most {requests} "
           f"requests, one per {v2b.MIN_INTERVAL_S} s (about {requests * v2b.MIN_INTERVAL_S / 60:.1f} minutes).")
     if args.dry_run:
         return 0
@@ -191,7 +224,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     started = time.monotonic()
     client = v2b.PoliteClient(args.server, v2b.user_agent())
     try:
-        points = select_points(base, v2b.osrm_nearest(client))
+        points = select_points(base, v2b.osrm_nearest(client), skip_zones=skip)
         added = len(points) - len(base)
         print(f"{len(points)} points ({added} new).")
         digest = v2b.point_set_digest(points)
@@ -216,9 +249,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     meta = {"version": 3, "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "server": args.server, "osrm_data_version": client.data_version, "profile": "driving",
             "requests_this_run": client.requests, "block_size": args.block_size, "point_count": len(points),
-            "v2_points_copied": len(base), "new_points": len(points) - len(base),
+            "v2_points_copied": 66, "new_points": len(points) - 66,
+            "extended_from_v3": len(base) if args.extend else None,
             "extra_areas": [{"zone": s, "label": label, "lat": lat, "lng": lng} for s, label, lat, lng in EXTRA_AREAS],
-            "v2_part": "copied unchanged from travel_matrix_v2.json",
+            "v2_part": "copied unchanged from travel_matrix_v2.json"
+                       + (f"; the first {len(base)} points copied unchanged from the previous v3" if args.extend else ""),
             "ring_radius_km": v2b.RING_RADIUS_KM, "min_spacing_km": v2b.MIN_SPACING_KM, "max_move_m": v2b.MAX_MOVE_M,
             "validation": report,
             "sha256": {POINTS_FILE.name: v2b.sha256_of(POINTS_FILE), MATRIX_FILE.name: v2b.sha256_of(MATRIX_FILE)}}

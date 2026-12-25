@@ -344,3 +344,47 @@ One entry per use of an AI tool on this project: what it produced, how it was ch
 - **App issue found, not fixed:** the pickup and drop-off from a search are not carried into the request form on the
   ride page, so the rider marks them again (`templates/rides/detail.html` prefills only from a saved quote).
 - **Reviewed and understood by:**
+
+## 2026-12-14: explanatory comments for the viva, and a study guide
+
+- **Tool:** Claude Code (Claude Opus).
+- **Asked for:** many comments in the code so the team can explain it at the viva, and a map of which folders and
+  files matter.
+- **What was done:** comments only (no code line changed) in `app/ai/naive_bayes.py`, `app/ai/constraints.py`,
+  `app/ai/csp.py`, `app/ai/travel_time.py`, `app/services/ai_matching.py`, `app/services/instant_service.py` and
+  `ai_lab/naive_bayes.py`: worked examples (detour, bins, log-odds), the steps of `predict`, and the steps of the
+  search (MRV, forward checking, bound, backtracking). New `docs/viva_guide_ar.md`: an Arabic study guide with a
+  folder map, the reading order, one request traced end to end, and short answers to expected questions.
+- **Checks run:** the full test suite, 1,416 passed and 22 skipped; a diff check that only comment lines changed.
+- **Reviewed and understood by:**
+
+## 2026-12-16: Coverage extended to Badya
+
+- **Tool:** Claude Code (Claude Opus).
+- **Asked for:** the site did not work at Badya and Badya University; cover them and the places around them.
+- **What was done:** seven areas added at the end of `EXTRA_AREAS` in `tools/build_travel_matrix_v3.py` (6th of
+  October 5th, 6th and 12th districts, Ebny Beitak, New October, Badya University, Badya; centres looked up on
+  OpenStreetMap Nominatim), a new `--extend` mode that copies the current v3 unchanged and fetches only the new rows
+  and columns from the public OSRM server (50 requests), and `EXCLUDED_POINTS` for one point on a one-way road
+  (`badya:E`). v3 now has 259 points; the first 231 and every one of their times are identical (checked against a
+  copy). The frozen evaluation (v2) is untouched. Docs updated: `COVERAGE.md`, `TRAVEL_TIME.md`, the guide, README,
+  architecture and class diagrams, demo script.
+- **Network:** Nominatim (place names only, about 30 lookups) and OSRM (routes), both public; no personal data sent.
+- **Checks run:** matrix validation (no missing or negative value); coverage recomputed (80.0% on the widened area);
+  route sanity on every new point; the full test suite.
+- **Reviewed and understood by:**
+
+## 2026-12-17 to 2026-12-19: Badya search names, the viva demo script and the AI guide
+
+- **Tool:** Claude Code (Claude Opus).
+- **Asked for:** the place search did not find "Badya University"; then a full explanation of the AI part for the
+  viva: the files, the data and where it is, and what to open and run in front of the examiners.
+- **What was done:** `KNOWN_PLACES` in `app/services/geo_service.py` (Badya University and Badya City, OpenStreetMap
+  coordinates; listed first, the OpenStreetMap search still runs) with tests in `tests/test_geo_service.py`.
+  New `ai_lab/viva_demo.py` (read-only: shows the train data, retrains into a temporary folder and compares with
+  `app/ai/data/nb_params_v1.json`, prints the model tables, scores one train row step by step, shows the test lock).
+  New `docs/viva_ai_guide_ar.md` (Arabic guide). The data was regenerated with `python -m ai_lab.generate` into a
+  temporary folder: `pairs.csv` and `hidden_truth.csv` are byte-identical to the earlier copy. Retraining gives every
+  learned number of the model file unchanged; only the recorded protocol hash differs (the protocol moved from
+  v1.1 to v1.2 after training). The test split was not opened.
+- **Reviewed and understood by:**

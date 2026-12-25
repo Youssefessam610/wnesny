@@ -96,3 +96,24 @@ limit 1.5 km.
 The 19% still outside are mostly the outer edge of each 3 km circle and the gaps between the new areas. The site
 shades the covered area on every map and warns at once when a point is outside it. The frozen evaluation keeps the
 v2 numbers above.
+
+## v3 extended to Badya: 231 versus 259 points (2026-12-16)
+
+Places south-west of 6th of October (Badya City, Badya University, New October) were outside the covered area. Seven
+areas were added at the end of `EXTRA_AREAS` (centres read from OpenStreetMap) and built with
+`python -m tools.build_travel_matrix_v3 --extend`: the 231 points and all their times are copied unchanged, and only
+the 28 new points and their rows and columns were fetched from OSRM. Dropped: candidates more than 150 m from a road
+(much of New October is still desert), `badya:E` by hand (a one-way road: 4 km to leave it, 29 km to reach it from
+0.7 km away), and the whole "New October (east)" area (one point left, 17 to 19 km of road to anything 4 km away).
+
+Same method as above, on a box widened to the south-west (latitude 29.80 to 30.20, longitude 30.85 to 31.67) with 62
+centres (the 55 above plus the 7 new areas):
+
+| Points | Populated points supported |
+|---|---|
+| v3, 231 | 2,528 of 3,552 = 71.2% |
+| **v3, 259** | **2,841 of 3,552 = 80.0%** |
+| v3, 259, the 7 new areas only | 318 of 438 = 72.6% |
+
+On the old definition (55 centres, the box above) the share stays 81.1%. Badya University snaps at 0.00 km, the Badya
+City operation centre at 0.59 km, Ahram Canadian University at 0.06 km.
