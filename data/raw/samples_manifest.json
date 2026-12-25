@@ -1,0 +1,92 @@
+{
+  "method": "    Method: stratify by (distance_band, time_period). Inside each stratum, shuffle with the seed, then order rows so pickup zones alternate (the k-th row of every zone comes before the (k+1)-th of any zone). Deal the ordered rows round-robin to the samples, up to an equal quota per stratum. A row goes to at most one sample.",
+  "quota_per_stratum": 20,
+  "strata": 12,
+  "non_overlapping": true,
+  "samples": [
+    {
+      "file": "egypt_sample_1.csv",
+      "rows": 240,
+      "distance_bands": {
+        "long": 80,
+        "medium": 80,
+        "short": 80
+      },
+      "time_periods": {
+        "evening_peak": 60,
+        "midday": 60,
+        "morning_peak": 60,
+        "night": 60
+      },
+      "pickup_zones_covered": 14,
+      "dropoff_zones_covered": 14,
+      "ride_modes": {
+        "instant": 119,
+        "shared": 121
+      }
+    },
+    {
+      "file": "egypt_sample_2.csv",
+      "rows": 240,
+      "distance_bands": {
+        "long": 80,
+        "medium": 80,
+        "short": 80
+      },
+      "time_periods": {
+        "evening_peak": 60,
+        "midday": 60,
+        "morning_peak": 60,
+        "night": 60
+      },
+      "pickup_zones_covered": 14,
+      "dropoff_zones_covered": 14,
+      "ride_modes": {
+        "instant": 138,
+        "shared": 102
+      }
+    },
+    {
+      "file": "egypt_sample_3.csv",
+      "rows": 240,
+      "distance_bands": {
+        "long": 80,
+        "medium": 80,
+        "short": 80
+      },
+      "time_periods": {
+        "evening_peak": 60,
+        "midday": 60,
+        "morning_peak": 60,
+        "night": 60
+      },
+      "pickup_zones_covered": 14,
+      "dropoff_zones_covered": 14,
+      "ride_modes": {
+        "instant": 136,
+        "shared": 104
+      }
+    },
+    {
+      "file": "egypt_sample_4.csv",
+      "rows": 240,
+      "distance_bands": {
+        "long": 80,
+        "medium": 80,
+        "short": 80
+      },
+      "time_periods": {
+        "evening_peak": 60,
+        "midday": 60,
+        "morning_peak": 60,
+        "night": 60
+      },
+      "pickup_zones_covered": 14,
+      "dropoff_zones_covered": 14,
+      "ride_modes": {
+        "instant": 118,
+        "shared": 122
+      }
+    }
+  ]
+}

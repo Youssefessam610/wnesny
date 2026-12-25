@@ -1,6 +1,6 @@
 # Data
 
-Generated data lives here and is **not committed** (see `.gitignore`); only this file and the `.gitkeep` markers are.
+The synthetic trips in `raw/` are committed. `cleaned/` comes from the Boston source data and is **not committed**.
 Everything is produced by the `simulation/` package (see `simulation/README.md` for the commands, assumptions and
 sources). All trips and fares are **SYNTHETIC**.
 

@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-11-23T17:54:05+02:00",
+  "synthetic": true,
+  "note": "SYNTHETIC trips and fares for Cairo and Giza. Not real Egyptian prices or demand.",
+  "seed": 2026,
+  "rows": 12000,
+  "unique_od_pairs": 505,
+  "routed_pairs_available": 506,
+  "route_source": "OSRM demo server (router.project-osrm.org) via app.services.geo_service.get_route_table; car profile, free-flow durations (no live traffic). Map data (c) OpenStreetMap contributors.",
+  "route_retrieved": "2026-11-23",
+  "pricing_version": "eg-synthetic-2026.11",
+  "distance_km": {
+    "p5": 2.43,
+    "p25": 4.76,
+    "p50": 7.46,
+    "p75": 16.7,
+    "p95": 39.73
+  },
+  "duration_min": {
+    "p5": 5.8,
+    "p25": 9.8,
+    "p50": 15.4,
+    "p75": 31.4,
+    "p95": 60.6
+  },
+  "fare_egp_median_by_mode": {
+    "instant": 58.0,
+    "shared": 42.5
+  },
+  "rows_by_band": {
+    "long": 2150,
+    "medium": 3440,
+    "short": 6410
+  },
+  "rows_by_period": {
+    "evening_peak": 2918,
+    "midday": 3216,
+    "morning_peak": 2170,
+    "night": 3696
+  },
+  "rows_by_mode": {
+    "instant": 6533,
+    "shared": 5467
+  },
+  "band_share_target": {
+    "short": 0.5402,
+    "medium": 0.2848,
+    "long": 0.175
+  },
+  "validation": {
+    "unique_trip_ids": true,
+    "required_fields_present": true,
+    "positive_distance_duration_fare": true,
+    "units_plausible_km_min_egp": true,
+    "coordinates_inside_cairo_giza": true,
+    "pickup_differs_from_dropoff": true,
+    "africa_cairo_offsets": [
+      "+02:00",
+      "+03:00"
+    ],
+    "all_marked_synthetic": true
+  },
+  "samples": [
+    {
+      "file": "egypt_sample_1.csv",
+      "rows": 240
+    },
+    {
+      "file": "egypt_sample_2.csv",
+      "rows": 240
+    },
+    {
+      "file": "egypt_sample_3.csv",
+      "rows": 240
+    },
+    {
+      "file": "egypt_sample_4.csv",
+      "rows": 240
+    }
+  ]
+}

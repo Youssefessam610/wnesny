@@ -388,3 +388,13 @@ One entry per use of an AI tool on this project: what it produced, how it was ch
   learned number of the model file unchanged; only the recorded protocol hash differs (the protocol moved from
   v1.1 to v1.2 after training). The test split was not opened.
 - **Reviewed and understood by:**
+
+## 2026-12-25: Data files and a demo database in the repository
+
+- **Tool:** Claude Code (Claude Opus).
+- **Asked for:** put the data and the database in the project.
+- **What was done:** `pairs.csv`, `hidden_truth.csv` and the synthetic Cairo/Giza trips are now committed (stored byte
+  for byte). The local database holds real accounts, so it was not published: `database/wnesny_demo.db` was built with
+  the project's own commands (`db upgrade`, `seed-interests`, `load-zones`, `seed-demo`) and holds only made-up
+  accounts. `.gitignore`, `.gitattributes`, `README.md`, `data/README.md` and `database/README.md` were updated.
+- **Reviewed and understood by:**

@@ -199,6 +199,16 @@ venv\Scripts\flask --app run run --port 5050
 Then open http://127.0.0.1:5050. After the first setup, double-click `start.bat`: it updates the database, starts the
 site and opens it in the browser.
 
+**Ready-made database.** To skip the `seed-interests`, `load-zones` and `seed-demo` steps, copy the demo database
+(only if you do not have a local one yet, because this replaces it):
+
+```powershell
+mkdir instance
+copy database\wnesny_demo.db instance\wnesny_dev.db
+```
+
+It holds 13 made-up accounts; see [database/README.md](database/README.md).
+
 Give someone admin rights: `venv\Scripts\flask --app run make-admin someone@example.com` (`--revoke` removes them).
 A step-by-step demo is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
@@ -238,6 +248,17 @@ venv\Scripts\python -m pytest
 Tests use their own temporary databases and never touch `instance/`. The analysis tests need the analysis
 environment: `venv-analysis\Scripts\python -m pytest`. Details: [docs/testing.md](docs/testing.md).
 
+## Data in this repository
+
+| File | What it is |
+|---|---|
+| `database/wnesny_demo.db` | SQLite demo database of the website (made-up accounts) |
+| `ai_lab/data/pairs.csv` | 15,403 simulated (rider, ride) pairs: the AI model is trained and evaluated on these |
+| `ai_lab/data/hidden_truth.csv` | The true values the model never sees (used only for checks) |
+| `data/raw/egypt_trips_full.csv` | 12,000 synthetic Cairo/Giza trips, used in the M2 data analysis |
+
+All of it is simulated. Columns: `ai_lab/data_dictionary.md` and `data/README.md`.
+
 ## Reproduce the data and models
 
 ```powershell
@@ -245,7 +266,7 @@ python -m venv venv-analysis
 venv-analysis\Scripts\python -m pip install -r requirements.txt -r evaluation/requirements-analysis.txt
 venv-analysis\Scripts\python -m simulation.generate_egypt      # 12,000 synthetic trips and 4 samples
 venv-analysis\Scripts\python -m evaluation.pricing.run_pricing  # fare experiment
-venv-analysis\Scripts\python -m ai_lab.generate                 # simulated matching pairs (not in Git)
+venv-analysis\Scripts\python -m ai_lab.generate                 # simulated matching pairs (same files as in Git)
 venv-analysis\Scripts\python -m ai_lab.export_dashboard         # copy the final results to the site
 ```
 

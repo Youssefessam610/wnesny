@@ -11,6 +11,8 @@ venv-analysis.broken-*/
 # Databases
 *.db
 instance/
+# The demo database (made-up accounts only) is shared. The local one in instance/ holds real accounts: never commit it.
+!database/wnesny_demo.db
 
 # Python
 __pycache__/
@@ -33,15 +35,14 @@ rideshare_kaggle.csv
 *.safetensors
 *.bin
 
-# Generated data (simulation/): only the folder markers and the data dictionary are kept
+# Generated data (simulation/): the synthetic Cairo/Giza trips are kept, everything else is ignored
 data/raw/*
 data/cleaned/*
 !data/raw/.gitkeep
+!data/raw/egypt_*.csv
+!data/raw/generation_summary.json
+!data/raw/samples_manifest.json
 !data/cleaned/.gitkeep
-
-# Large simulated AI data: python -m ai_lab.generate rebuilds them byte for byte
-ai_lab/data/pairs.csv
-ai_lab/data/hidden_truth.csv
 
 # Demo video: the tool environment and the large outputs (the scripts and the storyboard are committed)
 venv-video/

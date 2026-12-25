@@ -4,3 +4,8 @@ app/ai/data/*.json text eol=lf
 
 # Shell scripts run inside the Linux container: always LF, or the container cannot start them.
 *.sh text eol=lf
+
+# Data files: stored exactly as generated, so a clone matches byte for byte.
+ai_lab/data/*.csv -text
+data/raw/egypt_*.csv -text
+*.db binary

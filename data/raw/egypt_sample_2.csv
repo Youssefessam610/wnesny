@@ -1,0 +1,241 @@
+trip_id,pickup_zone,dropoff_zone,pickup_lat,pickup_lon,dropoff_lat,dropoff_lon,requested_at,distance_km,duration_min,ride_mode,fare_egp,pricing_version,is_synthetic,pickup_point,dropoff_point,distance_band,time_period
+EG-SYN-011439,mohandessin,heliopolis,30.05326,31.20186,30.08665,31.33024,2026-09-06T07:57:21+03:00,15.363,29.0,instant,118.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Baron Empain Palace,medium,morning_peak
+EG-SYN-004112,new_cairo,sixth_october,30.02026,31.49472,29.97213,31.01706,2026-09-06T08:44:31+03:00,57.397,91.0,instant,381.0,eg-synthetic-2026.11,True,Point 90 Mall,Mall of Egypt,long,morning_peak
+EG-SYN-008283,nasr_city,nasr_city,30.05375,31.32475,30.07327,31.34587,2026-09-06T11:03:29+03:00,5.501,11.0,instant,41.5,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),City Stars,short,midday
+EG-SYN-000050,dokki,nasr_city,30.03823,31.21136,30.05375,31.32475,2026-09-06T17:08:58+03:00,15.386,28.1,shared,81.0,eg-synthetic-2026.11,True,Dokki Square,Al-Azhar University (Nasr City),medium,evening_peak
+EG-SYN-003328,sixth_october,sixth_october,29.97245,30.94481,29.99728,30.96498,2026-09-07T02:10:44+03:00,4.476,6.5,shared,27.5,eg-synthetic-2026.11,True,El Hosary Square,Mall of Arabia,short,night
+EG-SYN-011098,zamalek,new_cairo,30.04258,31.22407,30.02026,31.49472,2026-09-07T06:58:37+03:00,36.814,53.2,shared,154.0,eg-synthetic-2026.11,True,Cairo Opera House,Point 90 Mall,long,night
+EG-SYN-005391,nasr_city,heliopolis,30.07327,31.34587,30.09079,31.32405,2026-09-07T09:04:45+03:00,6.626,16.0,instant,62.5,eg-synthetic-2026.11,True,City Stars,Korba,short,morning_peak
+EG-SYN-010642,sixth_october,mokattam,29.97213,31.01706,29.99967,31.29245,2026-09-07T12:29:43+03:00,32.138,46.2,shared,134.5,eg-synthetic-2026.11,True,Mall of Egypt,Middle Plateau,long,midday
+EG-SYN-001823,abbassia,nasr_city,30.07547,31.29041,30.05375,31.32475,2026-09-07T20:36:34+03:00,7.355,13.0,instant,43.5,eg-synthetic-2026.11,True,Ain Shams University,Al-Azhar University (Nasr City),short,night
+EG-SYN-002682,giza_square,mohandessin,30.02681,31.20592,30.05326,31.20186,2026-09-08T10:05:38+03:00,5.294,9.5,instant,41.0,eg-synthetic-2026.11,True,Cairo University,Mostafa Mahmoud Square,short,midday
+EG-SYN-006687,nasr_city,dokki,30.05375,31.32475,30.03823,31.21136,2026-09-09T08:44:31+03:00,17.738,33.2,shared,88.0,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),Dokki Square,medium,morning_peak
+EG-SYN-006183,new_cairo,mohandessin,30.02026,31.49472,30.05326,31.20186,2026-09-09T17:39:46+03:00,43.746,72.6,instant,274.5,eg-synthetic-2026.11,True,Point 90 Mall,Mostafa Mahmoud Square,long,evening_peak
+EG-SYN-007670,dokki,giza_square,30.03823,31.21136,30.02681,31.20592,2026-09-09T21:20:32+03:00,4.216,8.7,instant,32.0,eg-synthetic-2026.11,True,Dokki Square,Cairo University,short,night
+EG-SYN-006035,zamalek,heliopolis,30.04258,31.22407,30.08665,31.33024,2026-09-10T01:26:19+03:00,13.421,22.2,shared,70.0,eg-synthetic-2026.11,True,Cairo Opera House,Baron Empain Palace,medium,night
+EG-SYN-005229,abbassia,downtown,30.07547,31.29041,30.06185,31.24602,2026-09-10T04:51:39+03:00,5.429,9.6,instant,40.0,eg-synthetic-2026.11,True,Ain Shams University,Ramses Station,short,night
+EG-SYN-002355,sheikh_zayed,haram,30.03088,30.99735,29.99458,31.11907,2026-09-10T10:13:25+03:00,19.396,38.3,instant,115.5,eg-synthetic-2026.11,True,Zayed Mall area,Grand Egyptian Museum,medium,midday
+EG-SYN-008388,sheikh_zayed,dokki,30.02022,31.0033,30.03823,31.21136,2026-09-10T14:04:17+03:00,29.507,40.6,shared,125.0,eg-synthetic-2026.11,True,Arkan Plaza,Dokki Square,long,midday
+EG-SYN-005921,abbassia,sheikh_zayed,30.07547,31.29041,30.03088,30.99735,2026-09-10T15:30:42+03:00,32.504,45.4,shared,127.0,eg-synthetic-2026.11,True,Ain Shams University,Zayed Mall area,long,midday
+EG-SYN-007104,giza_square,nasr_city,30.02681,31.20592,30.05375,31.32475,2026-09-10T17:06:22+03:00,17.346,34.5,shared,88.5,eg-synthetic-2026.11,True,Cairo University,Al-Azhar University (Nasr City),medium,evening_peak
+EG-SYN-005989,dokki,mohandessin,30.03823,31.21136,30.05326,31.20186,2026-09-10T18:47:40+03:00,2.88,6.4,shared,26.0,eg-synthetic-2026.11,True,Dokki Square,Mostafa Mahmoud Square,short,evening_peak
+EG-SYN-002749,nasr_city,dokki,30.05375,31.32475,30.03823,31.21136,2026-09-11T08:36:45+03:00,17.738,24.9,shared,89.0,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),Dokki Square,medium,morning_peak
+EG-SYN-010006,mohandessin,nasr_city,30.05326,31.20186,30.07327,31.34587,2026-09-11T19:48:49+03:00,18.484,25.0,instant,103.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,City Stars,medium,evening_peak
+EG-SYN-008229,sheikh_zayed,sixth_october,30.03088,30.99735,29.97245,30.94481,2026-09-12T07:38:47+03:00,11.702,20.5,shared,59.0,eg-synthetic-2026.11,True,Zayed Mall area,El Hosary Square,medium,morning_peak
+EG-SYN-008686,mokattam,sixth_october,29.99967,31.29245,29.97245,30.94481,2026-09-12T10:43:36+03:00,43.358,55.7,instant,226.0,eg-synthetic-2026.11,True,Middle Plateau,El Hosary Square,long,midday
+EG-SYN-001695,mokattam,mohandessin,29.99967,31.29245,30.05326,31.20186,2026-09-12T23:19:49+03:00,15.478,27.1,shared,76.0,eg-synthetic-2026.11,True,Middle Plateau,Mostafa Mahmoud Square,medium,night
+EG-SYN-001143,mohandessin,sheikh_zayed,30.05326,31.20186,30.02022,31.0033,2026-09-13T07:58:15+03:00,23.704,43.2,instant,176.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Arkan Plaza,long,morning_peak
+EG-SYN-008820,sixth_october,sheikh_zayed,29.97245,30.94481,30.02022,31.0033,2026-09-14T05:39:26+03:00,11.81,18.6,shared,49.5,eg-synthetic-2026.11,True,El Hosary Square,Arkan Plaza,medium,night
+EG-SYN-003851,abbassia,mokattam,30.07547,31.29041,29.99967,31.29245,2026-09-14T08:30:40+03:00,13.945,32.4,instant,117.5,eg-synthetic-2026.11,True,Ain Shams University,Middle Plateau,medium,morning_peak
+EG-SYN-007301,sheikh_zayed,sixth_october,30.03088,30.99735,29.99728,30.96498,2026-09-14T12:23:16+03:00,7.696,15.0,instant,50.0,eg-synthetic-2026.11,True,Zayed Mall area,Mall of Arabia,short,midday
+EG-SYN-003693,haram,haram,29.99458,31.11907,29.97916,31.13421,2026-09-14T14:33:58+03:00,4.869,12.9,instant,40.5,eg-synthetic-2026.11,True,Grand Egyptian Museum,Great Pyramid of Giza,short,midday
+EG-SYN-001502,mokattam,heliopolis,29.99967,31.29245,30.09079,31.32405,2026-09-14T22:38:56+03:00,17.66,27.2,shared,87.5,eg-synthetic-2026.11,True,Middle Plateau,Korba,medium,night
+EG-SYN-007180,sheikh_zayed,sheikh_zayed,30.02022,31.0033,30.03088,30.99735,2026-09-15T09:06:05+03:00,1.992,7.3,shared,25.0,eg-synthetic-2026.11,True,Arkan Plaza,Zayed Mall area,short,morning_peak
+EG-SYN-011509,dokki,nasr_city,30.03823,31.21136,30.07327,31.34587,2026-09-16T06:58:21+03:00,17.818,23.9,instant,101.5,eg-synthetic-2026.11,True,Dokki Square,City Stars,medium,night
+EG-SYN-001892,mohandessin,downtown,30.05326,31.20186,30.04439,31.23575,2026-09-16T08:01:00+03:00,4.473,8.5,instant,44.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Tahrir Square,short,morning_peak
+EG-SYN-006747,giza_square,downtown,30.02681,31.20592,30.06185,31.24602,2026-09-16T09:35:49+03:00,9.866,20.1,instant,77.5,eg-synthetic-2026.11,True,Cairo University,Ramses Station,medium,morning_peak
+EG-SYN-006148,new_cairo,mohandessin,30.01917,31.50374,30.05326,31.20186,2026-09-16T10:57:41+03:00,39.64,61.5,instant,196.0,eg-synthetic-2026.11,True,American University in Cairo (New Cairo),Mostafa Mahmoud Square,long,midday
+EG-SYN-000714,new_cairo,nasr_city,30.01917,31.50374,30.05375,31.32475,2026-09-16T14:02:25+03:00,24.92,43.9,shared,104.5,eg-synthetic-2026.11,True,American University in Cairo (New Cairo),Al-Azhar University (Nasr City),long,midday
+EG-SYN-006149,abbassia,dokki,30.07547,31.29041,30.03823,31.21136,2026-09-17T09:41:09+03:00,12.298,24.8,shared,66.0,eg-synthetic-2026.11,True,Ain Shams University,Dokki Square,medium,morning_peak
+EG-SYN-008129,sheikh_zayed,dokki,30.03088,30.99735,30.03823,31.21136,2026-09-17T09:41:52+03:00,30.816,57.9,shared,150.5,eg-synthetic-2026.11,True,Zayed Mall area,Dokki Square,long,morning_peak
+EG-SYN-008667,zamalek,new_cairo,30.04258,31.22407,30.02026,31.49472,2026-09-17T10:01:48+03:00,36.814,53.2,shared,160.5,eg-synthetic-2026.11,True,Cairo Opera House,Point 90 Mall,long,midday
+EG-SYN-006641,haram,haram,29.97916,31.13421,29.99458,31.11907,2026-09-17T21:00:54+03:00,5.657,14.0,shared,41.0,eg-synthetic-2026.11,True,Great Pyramid of Giza,Grand Egyptian Museum,short,night
+EG-SYN-000578,downtown,downtown,30.04439,31.23575,30.06185,31.24602,2026-09-18T01:21:24+03:00,5.339,7.6,instant,41.5,eg-synthetic-2026.11,True,Tahrir Square,Ramses Station,short,night
+EG-SYN-004533,mokattam,heliopolis,29.99967,31.29245,30.08665,31.33024,2026-09-18T09:31:01+03:00,15.821,26.3,instant,99.5,eg-synthetic-2026.11,True,Middle Plateau,Baron Empain Palace,medium,morning_peak
+EG-SYN-001429,haram,new_cairo,29.99458,31.11907,30.02026,31.49472,2026-09-18T10:05:43+03:00,44.279,62.3,shared,181.5,eg-synthetic-2026.11,True,Grand Egyptian Museum,Point 90 Mall,long,midday
+EG-SYN-009273,dokki,nasr_city,30.03823,31.21136,30.07327,31.34587,2026-09-18T13:32:02+03:00,17.818,23.9,instant,116.0,eg-synthetic-2026.11,True,Dokki Square,City Stars,medium,midday
+EG-SYN-010211,maadi,dokki,29.96557,31.27012,30.03823,31.21136,2026-09-18T14:29:48+03:00,13.607,26.5,instant,89.5,eg-synthetic-2026.11,True,Maadi Grand Mall,Dokki Square,medium,midday
+EG-SYN-007324,sixth_october,sheikh_zayed,29.99728,30.96498,30.02022,31.0033,2026-09-18T16:41:42+03:00,7.379,13.2,shared,42.0,eg-synthetic-2026.11,True,Mall of Arabia,Arkan Plaza,short,evening_peak
+EG-SYN-000781,dokki,nasr_city,30.03823,31.21136,30.05375,31.32475,2026-09-18T19:54:02+03:00,15.386,21.1,instant,90.0,eg-synthetic-2026.11,True,Dokki Square,Al-Azhar University (Nasr City),medium,evening_peak
+EG-SYN-011214,mohandessin,sheikh_zayed,30.05326,31.20186,30.03088,30.99735,2026-09-19T17:32:16+03:00,24.547,33.1,shared,105.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Zayed Mall area,long,evening_peak
+EG-SYN-004251,dokki,downtown,30.03823,31.21136,30.06185,31.24602,2026-09-20T07:17:53+03:00,7.907,13.8,instant,68.5,eg-synthetic-2026.11,True,Dokki Square,Ramses Station,short,morning_peak
+EG-SYN-007191,nasr_city,nasr_city,30.05375,31.32475,30.07327,31.34587,2026-09-20T16:14:35+03:00,5.501,14.7,shared,40.5,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),City Stars,short,evening_peak
+EG-SYN-006385,mohandessin,giza_square,30.05326,31.20186,30.02681,31.20592,2026-09-21T14:24:51+03:00,4.296,9.4,instant,36.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Cairo University,short,midday
+EG-SYN-000768,sheikh_zayed,nasr_city,30.03088,30.99735,30.05375,31.32475,2026-09-22T00:24:39+03:00,41.062,58.8,instant,211.5,eg-synthetic-2026.11,True,Zayed Mall area,Al-Azhar University (Nasr City),long,night
+EG-SYN-007435,nasr_city,mohandessin,30.05375,31.32475,30.05326,31.20186,2026-09-22T15:07:23+03:00,16.647,22.8,instant,89.0,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),Mostafa Mahmoud Square,medium,midday
+EG-SYN-006668,sheikh_zayed,sixth_october,30.02022,31.0033,29.99728,30.96498,2026-09-22T17:10:38+03:00,6.388,16.2,instant,66.0,eg-synthetic-2026.11,True,Arkan Plaza,Mall of Arabia,short,evening_peak
+EG-SYN-006521,abbassia,dokki,30.07547,31.29041,30.03823,31.21136,2026-09-23T09:18:47+03:00,12.298,24.8,shared,67.5,eg-synthetic-2026.11,True,Ain Shams University,Dokki Square,medium,morning_peak
+EG-SYN-000419,haram,haram,29.99458,31.11907,29.97916,31.13421,2026-09-23T11:16:08+03:00,4.869,12.9,shared,33.0,eg-synthetic-2026.11,True,Grand Egyptian Museum,Great Pyramid of Giza,short,midday
+EG-SYN-011391,giza_square,new_cairo,30.02681,31.20592,30.02026,31.49472,2026-09-23T23:24:57+03:00,39.574,53.4,instant,200.0,eg-synthetic-2026.11,True,Cairo University,Point 90 Mall,long,night
+EG-SYN-001240,mohandessin,abbassia,30.05326,31.20186,30.07547,31.29041,2026-09-24T09:27:09+03:00,10.528,20.4,shared,62.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Ain Shams University,medium,morning_peak
+EG-SYN-007434,nasr_city,downtown,30.07327,31.34587,30.04439,31.23575,2026-09-24T12:55:04+03:00,14.875,23.8,instant,100.0,eg-synthetic-2026.11,True,City Stars,Tahrir Square,medium,midday
+EG-SYN-009674,haram,haram,29.97916,31.13421,29.99458,31.11907,2026-09-24T18:59:24+03:00,5.657,18.7,instant,61.0,eg-synthetic-2026.11,True,Great Pyramid of Giza,Grand Egyptian Museum,short,evening_peak
+EG-SYN-010556,sheikh_zayed,dokki,30.02022,31.0033,30.03823,31.21136,2026-09-24T23:10:44+03:00,29.507,40.6,instant,159.0,eg-synthetic-2026.11,True,Arkan Plaza,Dokki Square,long,night
+EG-SYN-000523,new_cairo,maadi,30.02026,31.49472,29.97018,31.25056,2026-09-25T06:31:16+03:00,32.242,49.2,instant,189.5,eg-synthetic-2026.11,True,Point 90 Mall,Maadi Metro Station,long,night
+EG-SYN-010264,sixth_october,sheikh_zayed,29.99728,30.96498,30.02022,31.0033,2026-09-25T12:45:41+03:00,7.379,13.2,instant,47.0,eg-synthetic-2026.11,True,Mall of Arabia,Arkan Plaza,short,midday
+EG-SYN-008458,abbassia,downtown,30.07547,31.29041,30.06185,31.24602,2026-09-26T07:39:03+03:00,5.429,9.6,shared,32.5,eg-synthetic-2026.11,True,Ain Shams University,Ramses Station,short,morning_peak
+EG-SYN-009375,downtown,haram,30.04439,31.23575,29.99458,31.11907,2026-09-26T17:55:04+03:00,16.83,29.1,instant,94.5,eg-synthetic-2026.11,True,Tahrir Square,Grand Egyptian Museum,medium,evening_peak
+EG-SYN-005328,nasr_city,heliopolis,30.07327,31.34587,30.09079,31.32405,2026-09-27T17:09:10+03:00,6.626,16.0,instant,64.5,eg-synthetic-2026.11,True,City Stars,Korba,short,evening_peak
+EG-SYN-003790,nasr_city,downtown,30.05375,31.32475,30.06185,31.24602,2026-09-28T15:02:22+03:00,10.87,15.9,instant,69.5,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),Ramses Station,medium,midday
+EG-SYN-008231,maadi,downtown,29.97018,31.25056,30.06185,31.24602,2026-09-28T16:47:31+03:00,15.034,39.3,shared,80.5,eg-synthetic-2026.11,True,Maadi Metro Station,Ramses Station,medium,evening_peak
+EG-SYN-003762,haram,sixth_october,29.97916,31.13421,29.97245,30.94481,2026-09-28T17:15:24+03:00,27.644,52.9,instant,205.0,eg-synthetic-2026.11,True,Great Pyramid of Giza,El Hosary Square,long,evening_peak
+EG-SYN-004295,maadi,giza_square,29.97018,31.25056,30.02681,31.20592,2026-09-28T17:36:10+03:00,11.504,34.8,instant,110.0,eg-synthetic-2026.11,True,Maadi Metro Station,Cairo University,medium,evening_peak
+EG-SYN-011347,abbassia,nasr_city,30.07547,31.29041,30.05375,31.32475,2026-09-28T20:23:57+03:00,7.355,13.0,instant,55.5,eg-synthetic-2026.11,True,Ain Shams University,Al-Azhar University (Nasr City),short,night
+EG-SYN-008768,zamalek,downtown,30.04258,31.22407,30.06185,31.24602,2026-09-29T09:07:48+03:00,6.632,15.9,instant,65.5,eg-synthetic-2026.11,True,Cairo Opera House,Ramses Station,short,morning_peak
+EG-SYN-004397,dokki,sheikh_zayed,30.03823,31.21136,30.02022,31.0033,2026-09-30T00:32:36+03:00,25.528,35.6,shared,118.0,eg-synthetic-2026.11,True,Dokki Square,Arkan Plaza,long,night
+EG-SYN-011423,abbassia,new_cairo,30.07547,31.29041,30.01917,31.50374,2026-09-30T05:51:09+03:00,29.476,46.9,instant,159.0,eg-synthetic-2026.11,True,Ain Shams University,American University in Cairo (New Cairo),long,night
+EG-SYN-005306,new_cairo,maadi,30.02026,31.49472,29.97018,31.25056,2026-09-30T07:00:40+03:00,32.242,65.6,instant,230.5,eg-synthetic-2026.11,True,Point 90 Mall,Maadi Metro Station,long,morning_peak
+EG-SYN-007024,abbassia,giza_square,30.07547,31.29041,30.02681,31.20592,2026-09-30T07:12:13+03:00,13.184,28.6,shared,72.5,eg-synthetic-2026.11,True,Ain Shams University,Cairo University,medium,morning_peak
+EG-SYN-011728,zamalek,giza_square,30.04258,31.22407,30.02681,31.20592,2026-09-30T14:59:17+03:00,3.902,9.9,shared,26.0,eg-synthetic-2026.11,True,Cairo Opera House,Cairo University,short,midday
+EG-SYN-004443,haram,dokki,29.97916,31.13421,30.03823,31.21136,2026-09-30T16:40:30+03:00,12.949,32.9,shared,75.5,eg-synthetic-2026.11,True,Great Pyramid of Giza,Dokki Square,medium,evening_peak
+EG-SYN-006072,dokki,maadi,30.03823,31.21136,29.96557,31.27012,2026-10-01T04:05:50+03:00,16.64,29.8,instant,115.0,eg-synthetic-2026.11,True,Dokki Square,Maadi Grand Mall,medium,night
+EG-SYN-009809,maadi,nasr_city,29.97018,31.25056,30.05375,31.32475,2026-10-01T07:35:46+03:00,20.445,48.9,shared,106.0,eg-synthetic-2026.11,True,Maadi Metro Station,Al-Azhar University (Nasr City),long,morning_peak
+EG-SYN-003370,mokattam,downtown,29.99967,31.29245,30.04439,31.23575,2026-10-01T15:36:05+03:00,13.297,21.5,shared,71.0,eg-synthetic-2026.11,True,Middle Plateau,Tahrir Square,medium,midday
+EG-SYN-000792,new_cairo,new_cairo,30.02026,31.49472,30.01917,31.50374,2026-10-01T15:58:23+03:00,2.428,8.8,instant,30.0,eg-synthetic-2026.11,True,Point 90 Mall,American University in Cairo (New Cairo),short,midday
+EG-SYN-006021,heliopolis,abbassia,30.09079,31.32405,30.07547,31.29041,2026-10-02T09:16:47+03:00,6.324,9.9,instant,44.0,eg-synthetic-2026.11,True,Korba,Ain Shams University,short,morning_peak
+EG-SYN-006027,zamalek,haram,30.04258,31.22407,29.99458,31.11907,2026-10-03T08:13:20+03:00,15.737,30.0,instant,90.5,eg-synthetic-2026.11,True,Cairo Opera House,Grand Egyptian Museum,medium,morning_peak
+EG-SYN-003574,maadi,sixth_october,29.97018,31.25056,29.97213,31.01706,2026-10-03T14:00:11+03:00,29.943,43.6,instant,156.0,eg-synthetic-2026.11,True,Maadi Metro Station,Mall of Egypt,long,midday
+EG-SYN-009199,zamalek,sixth_october,30.04258,31.22407,29.99728,30.96498,2026-10-03T18:24:16+03:00,30.858,44.9,shared,123.0,eg-synthetic-2026.11,True,Cairo Opera House,Mall of Arabia,long,evening_peak
+EG-SYN-010053,giza_square,sixth_october,30.02681,31.20592,29.97213,31.01706,2026-10-03T18:40:38+03:00,27.708,34.9,instant,145.0,eg-synthetic-2026.11,True,Cairo University,Mall of Egypt,long,evening_peak
+EG-SYN-000003,sixth_october,sixth_october,29.97245,30.94481,29.99728,30.96498,2026-10-04T09:21:48+03:00,4.476,8.6,shared,29.5,eg-synthetic-2026.11,True,El Hosary Square,Mall of Arabia,short,morning_peak
+EG-SYN-006389,downtown,heliopolis,30.06185,31.24602,30.09079,31.32405,2026-10-04T13:40:16+03:00,9.976,16.0,shared,50.5,eg-synthetic-2026.11,True,Ramses Station,Korba,medium,midday
+EG-SYN-007364,mohandessin,sheikh_zayed,30.05326,31.20186,30.02022,31.0033,2026-10-04T18:59:59+03:00,23.704,43.2,instant,145.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Arkan Plaza,long,evening_peak
+EG-SYN-010133,nasr_city,sixth_october,30.07327,31.34587,29.97213,31.01706,2026-10-04T21:12:04+03:00,42.436,59.1,instant,222.0,eg-synthetic-2026.11,True,City Stars,Mall of Egypt,long,night
+EG-SYN-003796,mohandessin,mokattam,30.05326,31.20186,29.99967,31.29245,2026-10-05T01:33:14+03:00,15.89,24.3,instant,100.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Middle Plateau,medium,night
+EG-SYN-005022,mohandessin,dokki,30.05326,31.20186,30.03823,31.21136,2026-10-05T04:57:58+03:00,4.351,7.4,shared,30.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Dokki Square,short,night
+EG-SYN-006380,heliopolis,nasr_city,30.08665,31.33024,30.05375,31.32475,2026-10-05T10:27:42+03:00,6.895,12.9,instant,48.0,eg-synthetic-2026.11,True,Baron Empain Palace,Al-Azhar University (Nasr City),short,midday
+EG-SYN-005622,downtown,nasr_city,30.06185,31.24602,30.05375,31.32475,2026-10-05T14:47:25+03:00,11.313,18.2,instant,68.0,eg-synthetic-2026.11,True,Ramses Station,Al-Azhar University (Nasr City),medium,midday
+EG-SYN-005161,dokki,heliopolis,30.03823,31.21136,30.08665,31.33024,2026-10-05T16:24:48+03:00,14.696,27.5,instant,119.0,eg-synthetic-2026.11,True,Dokki Square,Baron Empain Palace,medium,evening_peak
+EG-SYN-007958,new_cairo,new_cairo,30.02026,31.49472,30.01917,31.50374,2026-10-06T00:20:24+03:00,2.428,8.8,shared,27.0,eg-synthetic-2026.11,True,Point 90 Mall,American University in Cairo (New Cairo),short,night
+EG-SYN-011810,dokki,zamalek,30.03823,31.21136,30.04258,31.22407,2026-10-06T09:47:12+03:00,2.836,9.0,shared,27.5,eg-synthetic-2026.11,True,Dokki Square,Cairo Opera House,short,morning_peak
+EG-SYN-004672,downtown,zamalek,30.04439,31.23575,30.04258,31.22407,2026-10-06T09:54:44+03:00,1.943,6.6,instant,30.0,eg-synthetic-2026.11,True,Tahrir Square,Cairo Opera House,short,morning_peak
+EG-SYN-010852,mokattam,new_cairo,29.99967,31.29245,30.01917,31.50374,2026-10-06T15:21:38+03:00,27.605,46.8,shared,121.0,eg-synthetic-2026.11,True,Middle Plateau,American University in Cairo (New Cairo),long,midday
+EG-SYN-011329,heliopolis,new_cairo,30.08665,31.33024,30.01917,31.50374,2026-10-06T22:43:32+03:00,24.96,40.8,instant,137.0,eg-synthetic-2026.11,True,Baron Empain Palace,American University in Cairo (New Cairo),long,night
+EG-SYN-011141,mohandessin,new_cairo,30.05326,31.20186,30.02026,31.49472,2026-10-07T10:53:58+03:00,38.756,52.8,shared,180.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Point 90 Mall,long,midday
+EG-SYN-002050,zamalek,sheikh_zayed,30.04258,31.22407,30.02022,31.0033,2026-10-07T11:59:48+03:00,26.227,38.6,shared,107.5,eg-synthetic-2026.11,True,Cairo Opera House,Arkan Plaza,long,midday
+EG-SYN-001903,mohandessin,new_cairo,30.05326,31.20186,30.01917,31.50374,2026-10-08T10:04:45+03:00,39.219,56.5,instant,210.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,American University in Cairo (New Cairo),long,midday
+EG-SYN-006824,maadi,maadi,29.97018,31.25056,29.96557,31.27012,2026-10-08T15:23:26+03:00,2.844,9.6,shared,26.0,eg-synthetic-2026.11,True,Maadi Metro Station,Maadi Grand Mall,short,midday
+EG-SYN-011950,maadi,nasr_city,29.97018,31.25056,30.07327,31.34587,2026-10-09T09:51:34+03:00,24.46,40.8,instant,156.5,eg-synthetic-2026.11,True,Maadi Metro Station,City Stars,long,morning_peak
+EG-SYN-007479,abbassia,maadi,30.07547,31.29041,29.96557,31.27012,2026-10-10T18:28:48+03:00,16.898,32.0,instant,104.0,eg-synthetic-2026.11,True,Ain Shams University,Maadi Grand Mall,medium,evening_peak
+EG-SYN-006939,mohandessin,sixth_october,30.05326,31.20186,29.97245,30.94481,2026-10-11T08:23:00+03:00,32.34,58.9,shared,136.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,El Hosary Square,long,morning_peak
+EG-SYN-006282,dokki,nasr_city,30.03823,31.21136,30.07327,31.34587,2026-10-11T09:32:14+03:00,17.818,31.8,shared,89.5,eg-synthetic-2026.11,True,Dokki Square,City Stars,medium,morning_peak
+EG-SYN-011514,sheikh_zayed,sheikh_zayed,30.02022,31.0033,30.03088,30.99735,2026-10-11T23:55:10+03:00,1.992,5.5,shared,24.0,eg-synthetic-2026.11,True,Arkan Plaza,Zayed Mall area,short,night
+EG-SYN-009946,giza_square,dokki,30.02681,31.20592,30.03823,31.21136,2026-10-12T13:53:18+03:00,1.96,4.8,instant,30.0,eg-synthetic-2026.11,True,Cairo University,Dokki Square,short,midday
+EG-SYN-000776,sheikh_zayed,sixth_october,30.03088,30.99735,29.97245,30.94481,2026-10-12T19:26:16+03:00,11.702,27.3,shared,64.5,eg-synthetic-2026.11,True,Zayed Mall area,El Hosary Square,medium,evening_peak
+EG-SYN-008990,mokattam,dokki,29.99967,31.29245,30.03823,31.21136,2026-10-12T19:50:59+03:00,14.443,31.0,shared,80.0,eg-synthetic-2026.11,True,Middle Plateau,Dokki Square,medium,evening_peak
+EG-SYN-006520,heliopolis,giza_square,30.08665,31.33024,30.02681,31.20592,2026-10-13T08:38:30+03:00,17.853,37.6,shared,78.5,eg-synthetic-2026.11,True,Baron Empain Palace,Cairo University,medium,morning_peak
+EG-SYN-011752,mohandessin,maadi,30.05326,31.20186,29.96557,31.27012,2026-10-13T20:40:10+03:00,19.535,30.4,instant,117.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Maadi Grand Mall,medium,night
+EG-SYN-011655,zamalek,downtown,30.04258,31.22407,30.04439,31.23575,2026-10-14T00:49:33+03:00,1.648,4.9,shared,25.5,eg-synthetic-2026.11,True,Cairo Opera House,Tahrir Square,short,night
+EG-SYN-001934,sixth_october,sixth_october,29.97213,31.01706,29.99728,30.96498,2026-10-14T14:16:00+03:00,10.942,19.1,instant,72.5,eg-synthetic-2026.11,True,Mall of Egypt,Mall of Arabia,medium,midday
+EG-SYN-010011,nasr_city,heliopolis,30.05375,31.32475,30.08665,31.33024,2026-10-15T16:11:03+03:00,5.376,13.0,shared,36.0,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),Baron Empain Palace,short,evening_peak
+EG-SYN-008480,new_cairo,new_cairo,30.02026,31.49472,30.01917,31.50374,2026-10-15T21:39:20+03:00,2.428,8.8,shared,24.0,eg-synthetic-2026.11,True,Point 90 Mall,American University in Cairo (New Cairo),short,night
+EG-SYN-009496,nasr_city,dokki,30.07327,31.34587,30.03823,31.21136,2026-10-16T04:55:21+03:00,19.104,29.2,instant,112.5,eg-synthetic-2026.11,True,City Stars,Dokki Square,medium,night
+EG-SYN-004415,mokattam,new_cairo,29.99967,31.29245,30.01917,31.50374,2026-10-16T07:40:26+03:00,27.605,46.8,instant,156.0,eg-synthetic-2026.11,True,Middle Plateau,American University in Cairo (New Cairo),long,morning_peak
+EG-SYN-005928,nasr_city,sixth_october,30.07327,31.34587,29.99728,30.96498,2026-10-16T17:04:24+03:00,43.098,61.5,instant,234.0,eg-synthetic-2026.11,True,City Stars,Mall of Arabia,long,evening_peak
+EG-SYN-003825,mohandessin,dokki,30.05326,31.20186,30.03823,31.21136,2026-10-17T20:48:16+03:00,4.351,7.4,shared,29.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Dokki Square,short,night
+EG-SYN-001528,sheikh_zayed,haram,30.03088,30.99735,29.99458,31.11907,2026-10-18T06:07:32+03:00,19.396,38.3,shared,95.0,eg-synthetic-2026.11,True,Zayed Mall area,Grand Egyptian Museum,medium,night
+EG-SYN-004605,heliopolis,sixth_october,30.09079,31.32405,29.99728,30.96498,2026-10-18T14:43:53+03:00,40.928,55.0,instant,218.0,eg-synthetic-2026.11,True,Korba,Mall of Arabia,long,midday
+EG-SYN-010167,zamalek,haram,30.04258,31.22407,29.97916,31.13421,2026-10-18T20:11:49+03:00,15.37,31.0,shared,77.5,eg-synthetic-2026.11,True,Cairo Opera House,Great Pyramid of Giza,medium,night
+EG-SYN-005630,abbassia,new_cairo,30.07547,31.29041,30.01917,31.50374,2026-10-19T04:55:34+03:00,29.476,46.9,instant,168.5,eg-synthetic-2026.11,True,Ain Shams University,American University in Cairo (New Cairo),long,night
+EG-SYN-010710,heliopolis,haram,30.09079,31.32405,29.97916,31.13421,2026-10-19T07:50:54+03:00,29.29,62.1,shared,145.5,eg-synthetic-2026.11,True,Korba,Great Pyramid of Giza,long,morning_peak
+EG-SYN-003190,downtown,sheikh_zayed,30.04439,31.23575,30.03088,30.99735,2026-10-19T08:42:24+03:00,27.038,49.1,shared,128.0,eg-synthetic-2026.11,True,Tahrir Square,Zayed Mall area,long,morning_peak
+EG-SYN-001924,downtown,downtown,30.06185,31.24602,30.04439,31.23575,2026-10-19T16:58:12+03:00,2.942,7.3,instant,35.5,eg-synthetic-2026.11,True,Ramses Station,Tahrir Square,short,evening_peak
+EG-SYN-001304,sixth_october,giza_square,29.99728,30.96498,30.02681,31.20592,2026-10-19T23:13:31+03:00,30.74,41.6,shared,122.5,eg-synthetic-2026.11,True,Mall of Arabia,Cairo University,long,night
+EG-SYN-006732,downtown,abbassia,30.04439,31.23575,30.07547,31.29041,2026-10-20T14:37:15+03:00,7.294,11.5,instant,46.0,eg-synthetic-2026.11,True,Tahrir Square,Ain Shams University,short,midday
+EG-SYN-007859,heliopolis,heliopolis,30.09079,31.32405,30.08665,31.33024,2026-10-20T16:29:18+03:00,2.044,7.0,instant,30.0,eg-synthetic-2026.11,True,Korba,Baron Empain Palace,short,evening_peak
+EG-SYN-008876,abbassia,sheikh_zayed,30.07547,31.29041,30.03088,30.99735,2026-10-21T01:44:35+03:00,32.504,45.4,shared,133.0,eg-synthetic-2026.11,True,Ain Shams University,Zayed Mall area,long,night
+EG-SYN-009172,maadi,dokki,29.96557,31.27012,30.03823,31.21136,2026-10-21T08:57:28+03:00,13.607,35.4,shared,69.5,eg-synthetic-2026.11,True,Maadi Grand Mall,Dokki Square,medium,morning_peak
+EG-SYN-003091,new_cairo,mohandessin,30.01917,31.50374,30.05326,31.20186,2026-10-21T16:53:20+03:00,39.64,82.0,shared,192.5,eg-synthetic-2026.11,True,American University in Cairo (New Cairo),Mostafa Mahmoud Square,long,evening_peak
+EG-SYN-008653,zamalek,sheikh_zayed,30.04258,31.22407,30.03088,30.99735,2026-10-21T22:45:21+03:00,27.07,39.3,shared,123.0,eg-synthetic-2026.11,True,Cairo Opera House,Zayed Mall area,long,night
+EG-SYN-003076,nasr_city,heliopolis,30.07327,31.34587,30.09079,31.32405,2026-10-22T07:15:48+03:00,6.626,16.0,shared,37.5,eg-synthetic-2026.11,True,City Stars,Korba,short,morning_peak
+EG-SYN-003141,giza_square,abbassia,30.02681,31.20592,30.07547,31.29041,2026-10-22T15:54:21+03:00,11.821,19.0,instant,71.0,eg-synthetic-2026.11,True,Cairo University,Ain Shams University,medium,midday
+EG-SYN-002498,nasr_city,maadi,30.07327,31.34587,29.97018,31.25056,2026-10-22T18:56:15+03:00,22.59,55.9,instant,172.5,eg-synthetic-2026.11,True,City Stars,Maadi Metro Station,long,evening_peak
+EG-SYN-007199,haram,zamalek,29.97916,31.13421,30.04258,31.22407,2026-10-23T07:15:31+03:00,15.01,29.4,instant,102.5,eg-synthetic-2026.11,True,Great Pyramid of Giza,Cairo Opera House,medium,morning_peak
+EG-SYN-009210,downtown,mohandessin,30.04439,31.23575,30.05326,31.20186,2026-10-23T08:59:40+03:00,4.756,6.6,shared,26.0,eg-synthetic-2026.11,True,Tahrir Square,Mostafa Mahmoud Square,short,morning_peak
+EG-SYN-011594,giza_square,sixth_october,30.02681,31.20592,29.97213,31.01706,2026-10-23T12:36:44+03:00,27.708,34.9,shared,123.5,eg-synthetic-2026.11,True,Cairo University,Mall of Egypt,long,midday
+EG-SYN-002279,heliopolis,sheikh_zayed,30.09079,31.32405,30.03088,30.99735,2026-10-24T07:08:48+03:00,37.14,49.4,instant,213.0,eg-synthetic-2026.11,True,Korba,Zayed Mall area,long,morning_peak
+EG-SYN-000075,sixth_october,maadi,29.97213,31.01706,29.97018,31.25056,2026-10-24T08:54:28+03:00,27.905,44.9,shared,123.5,eg-synthetic-2026.11,True,Mall of Egypt,Maadi Metro Station,long,morning_peak
+EG-SYN-000772,mohandessin,maadi,30.05326,31.20186,29.96557,31.27012,2026-10-25T15:37:58+03:00,19.535,30.4,shared,82.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Maadi Grand Mall,medium,midday
+EG-SYN-000461,haram,sheikh_zayed,29.97916,31.13421,30.02022,31.0033,2026-10-25T16:03:09+03:00,22.319,48.3,instant,174.0,eg-synthetic-2026.11,True,Great Pyramid of Giza,Arkan Plaza,long,evening_peak
+EG-SYN-008184,maadi,downtown,29.96557,31.27012,30.04439,31.23575,2026-10-25T23:01:54+03:00,12.46,24.7,instant,86.0,eg-synthetic-2026.11,True,Maadi Grand Mall,Tahrir Square,medium,night
+EG-SYN-000603,sixth_october,sixth_october,29.99728,30.96498,29.97245,30.94481,2026-10-26T12:28:46+03:00,5.983,10.1,shared,34.0,eg-synthetic-2026.11,True,Mall of Arabia,El Hosary Square,short,midday
+EG-SYN-005429,dokki,maadi,30.03823,31.21136,29.97018,31.25056,2026-10-26T21:37:02+03:00,12.94,25.4,instant,81.5,eg-synthetic-2026.11,True,Dokki Square,Maadi Metro Station,medium,night
+EG-SYN-011764,zamalek,downtown,30.04258,31.22407,30.06185,31.24602,2026-10-27T07:05:37+03:00,6.632,15.9,instant,66.0,eg-synthetic-2026.11,True,Cairo Opera House,Ramses Station,short,morning_peak
+EG-SYN-008143,heliopolis,nasr_city,30.09079,31.32405,30.05375,31.32475,2026-10-27T08:50:52+03:00,5.757,12.8,shared,35.0,eg-synthetic-2026.11,True,Korba,Al-Azhar University (Nasr City),short,morning_peak
+EG-SYN-008002,sixth_october,sixth_october,29.97245,30.94481,29.99728,30.96498,2026-10-27T10:41:45+03:00,4.476,6.5,instant,31.0,eg-synthetic-2026.11,True,El Hosary Square,Mall of Arabia,short,midday
+EG-SYN-011145,heliopolis,maadi,30.09079,31.32405,29.97018,31.25056,2026-10-28T15:30:35+03:00,19.885,35.4,instant,122.0,eg-synthetic-2026.11,True,Korba,Maadi Metro Station,medium,midday
+EG-SYN-007817,maadi,sixth_october,29.96557,31.27012,29.99728,30.96498,2026-10-28T17:02:32+03:00,40.702,72.9,instant,284.5,eg-synthetic-2026.11,True,Maadi Grand Mall,Mall of Arabia,long,evening_peak
+EG-SYN-006591,dokki,abbassia,30.03823,31.21136,30.07547,31.29041,2026-10-29T06:43:00+03:00,9.861,14.2,instant,62.0,eg-synthetic-2026.11,True,Dokki Square,Ain Shams University,medium,night
+EG-SYN-004257,haram,haram,29.99458,31.11907,29.97916,31.13421,2026-10-29T07:37:08+03:00,4.869,17.2,instant,47.0,eg-synthetic-2026.11,True,Grand Egyptian Museum,Great Pyramid of Giza,short,morning_peak
+EG-SYN-003748,mohandessin,sixth_october,30.05326,31.20186,29.97245,30.94481,2026-10-29T08:20:04+03:00,32.34,58.9,instant,247.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,El Hosary Square,long,morning_peak
+EG-SYN-002517,dokki,downtown,30.03823,31.21136,30.04439,31.23575,2026-10-29T15:36:36+03:00,3.806,5.2,shared,24.0,eg-synthetic-2026.11,True,Dokki Square,Tahrir Square,short,midday
+EG-SYN-010361,downtown,sheikh_zayed,30.06185,31.24602,30.02022,31.0033,2026-10-29T16:26:25+03:00,26.527,50.0,instant,202.0,eg-synthetic-2026.11,True,Ramses Station,Arkan Plaza,long,evening_peak
+EG-SYN-007363,zamalek,maadi,30.04258,31.22407,29.96557,31.27012,2026-10-29T18:02:30+03:00,14.377,39.3,instant,109.5,eg-synthetic-2026.11,True,Cairo Opera House,Maadi Grand Mall,medium,evening_peak
+EG-SYN-007928,sixth_october,sixth_october,29.97213,31.01706,29.99728,30.96498,2026-10-30T07:27:10+02:00,10.942,19.1,instant,74.0,eg-synthetic-2026.11,True,Mall of Egypt,Mall of Arabia,medium,morning_peak
+EG-SYN-011083,giza_square,mohandessin,30.02681,31.20592,30.05326,31.20186,2026-10-30T08:45:34+02:00,5.294,9.5,instant,38.5,eg-synthetic-2026.11,True,Cairo University,Mostafa Mahmoud Square,short,morning_peak
+EG-SYN-011170,mokattam,new_cairo,29.99967,31.29245,30.02026,31.49472,2026-10-30T16:39:56+02:00,25.833,41.5,instant,164.0,eg-synthetic-2026.11,True,Middle Plateau,Point 90 Mall,long,evening_peak
+EG-SYN-005128,abbassia,downtown,30.07547,31.29041,30.06185,31.24602,2026-10-30T18:31:39+02:00,5.429,9.6,instant,39.5,eg-synthetic-2026.11,True,Ain Shams University,Ramses Station,short,evening_peak
+EG-SYN-009067,abbassia,maadi,30.07547,31.29041,29.96557,31.27012,2026-10-31T14:29:07+02:00,16.898,32.0,instant,113.0,eg-synthetic-2026.11,True,Ain Shams University,Maadi Grand Mall,medium,midday
+EG-SYN-004081,zamalek,mohandessin,30.04258,31.22407,30.05326,31.20186,2026-10-31T18:57:44+02:00,4.403,9.8,shared,29.0,eg-synthetic-2026.11,True,Cairo Opera House,Mostafa Mahmoud Square,short,evening_peak
+EG-SYN-003988,mohandessin,new_cairo,30.05326,31.20186,30.02026,31.49472,2026-11-01T16:35:38+02:00,38.756,70.4,instant,237.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Point 90 Mall,long,evening_peak
+EG-SYN-006184,dokki,downtown,30.03823,31.21136,30.06185,31.24602,2026-11-02T09:22:21+02:00,7.907,13.8,shared,44.5,eg-synthetic-2026.11,True,Dokki Square,Ramses Station,short,morning_peak
+EG-SYN-006940,mohandessin,downtown,30.05326,31.20186,30.06185,31.24602,2026-11-02T14:47:14+02:00,8.574,11.5,shared,43.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Ramses Station,medium,midday
+EG-SYN-005665,abbassia,sixth_october,30.07547,31.29041,29.97213,31.01706,2026-11-02T18:07:08+02:00,38.289,65.4,instant,255.5,eg-synthetic-2026.11,True,Ain Shams University,Mall of Egypt,long,evening_peak
+EG-SYN-000737,zamalek,giza_square,30.04258,31.22407,30.02681,31.20592,2026-11-02T18:26:48+02:00,3.902,13.2,shared,31.0,eg-synthetic-2026.11,True,Cairo Opera House,Cairo University,short,evening_peak
+EG-SYN-005737,nasr_city,haram,30.05375,31.32475,29.99458,31.11907,2026-11-02T18:48:55+02:00,31.36,61.3,instant,215.5,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),Grand Egyptian Museum,long,evening_peak
+EG-SYN-006649,maadi,mokattam,29.96557,31.27012,29.99967,31.29245,2026-11-02T20:28:16+02:00,7.297,15.8,instant,48.0,eg-synthetic-2026.11,True,Maadi Grand Mall,Middle Plateau,short,night
+EG-SYN-008369,sheikh_zayed,sixth_october,30.02022,31.0033,29.99728,30.96498,2026-11-03T10:51:38+02:00,6.388,12.1,shared,37.0,eg-synthetic-2026.11,True,Arkan Plaza,Mall of Arabia,short,midday
+EG-SYN-005606,downtown,heliopolis,30.04439,31.23575,30.08665,31.33024,2026-11-03T18:23:32+02:00,12.128,23.9,shared,58.5,eg-synthetic-2026.11,True,Tahrir Square,Baron Empain Palace,medium,evening_peak
+EG-SYN-004790,dokki,sixth_october,30.03823,31.21136,29.97213,31.01706,2026-11-03T20:48:59+02:00,29.652,37.0,instant,146.5,eg-synthetic-2026.11,True,Dokki Square,Mall of Egypt,long,night
+EG-SYN-000551,giza_square,new_cairo,30.02681,31.20592,30.02026,31.49472,2026-11-04T05:19:07+02:00,39.574,53.4,shared,175.0,eg-synthetic-2026.11,True,Cairo University,Point 90 Mall,long,night
+EG-SYN-006921,sheikh_zayed,downtown,30.02022,31.0033,30.04439,31.23575,2026-11-04T14:25:24+02:00,29.181,39.2,shared,133.0,eg-synthetic-2026.11,True,Arkan Plaza,Tahrir Square,long,midday
+EG-SYN-008452,zamalek,sixth_october,30.04258,31.22407,29.97245,30.94481,2026-11-05T07:38:04+02:00,34.863,67.2,instant,236.0,eg-synthetic-2026.11,True,Cairo Opera House,El Hosary Square,long,morning_peak
+EG-SYN-008121,downtown,heliopolis,30.06185,31.24602,30.09079,31.32405,2026-11-05T16:27:24+02:00,9.976,21.4,shared,58.5,eg-synthetic-2026.11,True,Ramses Station,Korba,medium,evening_peak
+EG-SYN-002851,downtown,mohandessin,30.06185,31.24602,30.05326,31.20186,2026-11-05T17:24:17+02:00,6.073,12.5,shared,37.0,eg-synthetic-2026.11,True,Ramses Station,Mostafa Mahmoud Square,short,evening_peak
+EG-SYN-006430,dokki,nasr_city,30.03823,31.21136,30.05375,31.32475,2026-11-06T03:16:54+02:00,15.386,21.1,instant,81.5,eg-synthetic-2026.11,True,Dokki Square,Al-Azhar University (Nasr City),medium,night
+EG-SYN-004797,zamalek,downtown,30.04258,31.22407,30.04439,31.23575,2026-11-06T17:50:54+02:00,1.648,4.9,instant,31.5,eg-synthetic-2026.11,True,Cairo Opera House,Tahrir Square,short,evening_peak
+EG-SYN-001100,new_cairo,new_cairo,30.02026,31.49472,30.01917,31.50374,2026-11-07T14:22:41+02:00,2.428,8.8,instant,30.0,eg-synthetic-2026.11,True,Point 90 Mall,American University in Cairo (New Cairo),short,midday
+EG-SYN-002761,downtown,sixth_october,30.06185,31.24602,29.97245,30.94481,2026-11-08T02:31:42+02:00,35.163,49.3,instant,203.5,eg-synthetic-2026.11,True,Ramses Station,El Hosary Square,long,night
+EG-SYN-000150,haram,haram,29.97916,31.13421,29.99458,31.11907,2026-11-08T16:20:32+02:00,5.657,18.7,shared,37.0,eg-synthetic-2026.11,True,Great Pyramid of Giza,Grand Egyptian Museum,short,evening_peak
+EG-SYN-004617,downtown,abbassia,30.06185,31.24602,30.07547,31.29041,2026-11-09T00:33:25+02:00,5.788,11.3,instant,43.0,eg-synthetic-2026.11,True,Ramses Station,Ain Shams University,short,night
+EG-SYN-001354,sheikh_zayed,sixth_october,30.03088,30.99735,29.99728,30.96498,2026-11-09T08:10:40+02:00,7.696,19.9,shared,46.5,eg-synthetic-2026.11,True,Zayed Mall area,Mall of Arabia,short,morning_peak
+EG-SYN-011301,giza_square,mohandessin,30.02681,31.20592,30.05326,31.20186,2026-11-09T17:20:02+02:00,5.294,12.6,shared,33.0,eg-synthetic-2026.11,True,Cairo University,Mostafa Mahmoud Square,short,evening_peak
+EG-SYN-004965,downtown,sixth_october,30.04439,31.23575,29.97245,30.94481,2026-11-09T18:50:33+02:00,34.832,63.9,shared,147.5,eg-synthetic-2026.11,True,Tahrir Square,El Hosary Square,long,evening_peak
+EG-SYN-010599,abbassia,heliopolis,30.07547,31.29041,30.09079,31.32405,2026-11-09T23:59:40+02:00,4.734,8.6,shared,29.0,eg-synthetic-2026.11,True,Ain Shams University,Korba,short,night
+EG-SYN-007835,nasr_city,heliopolis,30.05375,31.32475,30.09079,31.32405,2026-11-10T15:57:02+02:00,7.215,10.6,instant,48.5,eg-synthetic-2026.11,True,Al-Azhar University (Nasr City),Korba,short,midday
+EG-SYN-001410,dokki,zamalek,30.03823,31.21136,30.04258,31.22407,2026-11-10T16:07:03+02:00,2.836,9.0,instant,31.5,eg-synthetic-2026.11,True,Dokki Square,Cairo Opera House,short,evening_peak
+EG-SYN-011092,nasr_city,dokki,30.07327,31.34587,30.03823,31.21136,2026-11-10T23:27:35+02:00,19.104,29.2,instant,115.0,eg-synthetic-2026.11,True,City Stars,Dokki Square,medium,night
+EG-SYN-009918,haram,haram,29.99458,31.11907,29.97916,31.13421,2026-11-11T07:58:33+02:00,4.869,17.2,shared,40.0,eg-synthetic-2026.11,True,Grand Egyptian Museum,Great Pyramid of Giza,short,morning_peak
+EG-SYN-011106,giza_square,abbassia,30.02681,31.20592,30.07547,31.29041,2026-11-11T15:41:06+02:00,11.821,19.0,instant,83.5,eg-synthetic-2026.11,True,Cairo University,Ain Shams University,medium,midday
+EG-SYN-010472,haram,sixth_october,29.99458,31.11907,29.97213,31.01706,2026-11-12T16:04:30+02:00,13.77,30.7,instant,111.5,eg-synthetic-2026.11,True,Grand Egyptian Museum,Mall of Egypt,medium,evening_peak
+EG-SYN-011475,downtown,haram,30.06185,31.24602,29.99458,31.11907,2026-11-14T10:58:36+02:00,20.786,32.5,instant,116.0,eg-synthetic-2026.11,True,Ramses Station,Grand Egyptian Museum,long,midday
+EG-SYN-010138,dokki,sixth_october,30.03823,31.21136,29.99728,30.96498,2026-11-14T11:10:13+02:00,30.159,41.8,instant,162.0,eg-synthetic-2026.11,True,Dokki Square,Mall of Arabia,long,midday
+EG-SYN-001553,dokki,downtown,30.03823,31.21136,30.04439,31.23575,2026-11-14T22:30:44+02:00,3.806,5.2,shared,26.0,eg-synthetic-2026.11,True,Dokki Square,Tahrir Square,short,night
+EG-SYN-001662,haram,heliopolis,29.97916,31.13421,30.09079,31.32405,2026-11-15T00:56:33+02:00,26.508,42.6,shared,116.5,eg-synthetic-2026.11,True,Great Pyramid of Giza,Korba,long,night
+EG-SYN-004011,giza_square,haram,30.02681,31.20592,29.97916,31.13421,2026-11-15T04:24:23+02:00,14.069,28.4,instant,90.5,eg-synthetic-2026.11,True,Cairo University,Great Pyramid of Giza,medium,night
+EG-SYN-000022,zamalek,mohandessin,30.04258,31.22407,30.05326,31.20186,2026-11-15T18:17:12+02:00,4.403,13.1,instant,45.5,eg-synthetic-2026.11,True,Cairo Opera House,Mostafa Mahmoud Square,short,evening_peak
+EG-SYN-006137,mokattam,nasr_city,29.99967,31.29245,30.05375,31.32475,2026-11-15T18:19:12+02:00,14.828,32.4,instant,118.0,eg-synthetic-2026.11,True,Middle Plateau,Al-Azhar University (Nasr City),medium,evening_peak
+EG-SYN-007347,giza_square,zamalek,30.02681,31.20592,30.04258,31.22407,2026-11-15T20:19:45+02:00,4.796,11.5,instant,44.5,eg-synthetic-2026.11,True,Cairo University,Cairo Opera House,short,night
+EG-SYN-003984,mohandessin,nasr_city,30.05326,31.20186,30.07327,31.34587,2026-11-15T22:39:40+02:00,18.484,25.0,shared,75.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,City Stars,medium,night
+EG-SYN-009865,mohandessin,dokki,30.05326,31.20186,30.03823,31.21136,2026-11-16T22:43:56+02:00,4.351,7.4,instant,36.5,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,Dokki Square,short,night
+EG-SYN-003675,abbassia,new_cairo,30.07547,31.29041,30.02026,31.49472,2026-11-17T08:12:59+02:00,29.013,57.6,instant,206.0,eg-synthetic-2026.11,True,Ain Shams University,Point 90 Mall,long,morning_peak
+EG-SYN-003483,zamalek,haram,30.04258,31.22407,29.97916,31.13421,2026-11-17T16:06:03+02:00,15.37,41.3,instant,125.5,eg-synthetic-2026.11,True,Cairo Opera House,Great Pyramid of Giza,medium,evening_peak
+EG-SYN-011552,new_cairo,nasr_city,30.02026,31.49472,30.05375,31.32475,2026-11-17T16:12:34+02:00,23.919,51.5,instant,190.0,eg-synthetic-2026.11,True,Point 90 Mall,Al-Azhar University (Nasr City),long,evening_peak
+EG-SYN-006152,abbassia,heliopolis,30.07547,31.29041,30.09079,31.32405,2026-11-18T19:42:10+02:00,4.734,11.4,shared,35.0,eg-synthetic-2026.11,True,Ain Shams University,Korba,short,evening_peak
+EG-SYN-005006,mokattam,mohandessin,29.99967,31.29245,30.05326,31.20186,2026-11-19T23:51:59+02:00,15.478,27.1,instant,90.0,eg-synthetic-2026.11,True,Middle Plateau,Mostafa Mahmoud Square,medium,night
+EG-SYN-002641,downtown,maadi,30.06185,31.24602,29.97018,31.25056,2026-11-20T10:33:37+02:00,12.412,26.4,instant,75.0,eg-synthetic-2026.11,True,Ramses Station,Maadi Metro Station,medium,midday
+EG-SYN-008354,mokattam,sheikh_zayed,29.99967,31.29245,30.02022,31.0033,2026-11-20T16:11:01+02:00,39.892,56.0,instant,197.5,eg-synthetic-2026.11,True,Middle Plateau,Arkan Plaza,long,evening_peak
+EG-SYN-000696,haram,downtown,29.99458,31.11907,30.06185,31.24602,2026-11-21T07:50:23+02:00,22.088,34.1,instant,132.5,eg-synthetic-2026.11,True,Grand Egyptian Museum,Ramses Station,long,morning_peak
+EG-SYN-007143,nasr_city,sixth_october,30.07327,31.34587,29.97213,31.01706,2026-11-21T10:01:32+02:00,42.436,59.1,shared,162.5,eg-synthetic-2026.11,True,City Stars,Mall of Egypt,long,midday
+EG-SYN-006067,sheikh_zayed,sixth_october,30.03088,30.99735,29.97213,31.01706,2026-11-21T12:48:33+02:00,12.571,33.1,shared,75.5,eg-synthetic-2026.11,True,Zayed Mall area,Mall of Egypt,medium,midday
+EG-SYN-001114,heliopolis,giza_square,30.08665,31.33024,30.02681,31.20592,2026-11-21T17:37:36+02:00,17.853,28.2,instant,92.5,eg-synthetic-2026.11,True,Baron Empain Palace,Cairo University,medium,evening_peak
+EG-SYN-004082,sheikh_zayed,heliopolis,30.03088,30.99735,30.09079,31.32405,2026-11-22T08:12:02+02:00,39.724,75.5,instant,259.0,eg-synthetic-2026.11,True,Zayed Mall area,Korba,long,morning_peak
+EG-SYN-005523,haram,mohandessin,29.99458,31.11907,30.05326,31.20186,2026-11-22T09:21:21+02:00,13.734,31.0,shared,69.0,eg-synthetic-2026.11,True,Grand Egyptian Museum,Mostafa Mahmoud Square,medium,morning_peak
+EG-SYN-009712,haram,dokki,29.99458,31.11907,30.03823,31.21136,2026-11-22T12:24:44+02:00,14.181,23.8,shared,58.5,eg-synthetic-2026.11,True,Grand Egyptian Museum,Dokki Square,medium,midday
+EG-SYN-010001,heliopolis,sixth_october,30.08665,31.33024,29.97245,30.94481,2026-11-22T20:29:32+02:00,44.966,63.3,shared,192.5,eg-synthetic-2026.11,True,Baron Empain Palace,El Hosary Square,long,night
+EG-SYN-007213,sheikh_zayed,new_cairo,30.02022,31.0033,30.02026,31.49472,2026-11-23T08:02:56+02:00,62.456,115.4,shared,263.5,eg-synthetic-2026.11,True,Arkan Plaza,Point 90 Mall,long,morning_peak
+EG-SYN-010482,sheikh_zayed,sixth_october,30.03088,30.99735,29.97213,31.01706,2026-11-23T09:51:14+02:00,12.571,44.1,shared,69.5,eg-synthetic-2026.11,True,Zayed Mall area,Mall of Egypt,medium,morning_peak
+EG-SYN-002955,sixth_october,giza_square,29.97245,30.94481,30.02681,31.20592,2026-11-23T14:59:00+02:00,35.172,47.0,instant,178.5,eg-synthetic-2026.11,True,El Hosary Square,Cairo University,long,midday
+EG-SYN-000902,abbassia,new_cairo,30.07547,31.29041,30.02026,31.49472,2026-11-23T16:30:14+02:00,29.013,57.6,instant,233.5,eg-synthetic-2026.11,True,Ain Shams University,Point 90 Mall,long,evening_peak
+EG-SYN-010083,zamalek,downtown,30.04258,31.22407,30.04439,31.23575,2026-11-25T12:06:01+02:00,1.648,4.9,shared,25.5,eg-synthetic-2026.11,True,Cairo Opera House,Tahrir Square,short,midday
+EG-SYN-010686,sixth_october,new_cairo,29.97245,30.94481,30.02026,31.49472,2026-11-26T06:34:49+02:00,64.61,83.7,shared,248.0,eg-synthetic-2026.11,True,El Hosary Square,Point 90 Mall,long,night
+EG-SYN-004118,sixth_october,sixth_october,29.99728,30.96498,29.97245,30.94481,2026-11-26T21:41:52+02:00,5.983,10.1,instant,43.0,eg-synthetic-2026.11,True,Mall of Arabia,El Hosary Square,short,night
+EG-SYN-001525,sixth_october,sheikh_zayed,29.97245,30.94481,30.02022,31.0033,2026-11-27T09:53:35+02:00,11.81,18.6,instant,69.5,eg-synthetic-2026.11,True,El Hosary Square,Arkan Plaza,medium,morning_peak
+EG-SYN-008941,haram,haram,29.97916,31.13421,29.99458,31.11907,2026-11-27T19:29:23+02:00,5.657,14.0,instant,44.0,eg-synthetic-2026.11,True,Great Pyramid of Giza,Grand Egyptian Museum,short,evening_peak
+EG-SYN-004507,mokattam,zamalek,29.99967,31.29245,30.04258,31.22407,2026-11-28T03:15:45+02:00,14.977,26.0,instant,87.0,eg-synthetic-2026.11,True,Middle Plateau,Cairo Opera House,medium,night
+EG-SYN-003075,mohandessin,new_cairo,30.05326,31.20186,30.01917,31.50374,2026-11-28T08:26:24+02:00,39.219,56.5,instant,208.0,eg-synthetic-2026.11,True,Mostafa Mahmoud Square,American University in Cairo (New Cairo),long,morning_peak
+EG-SYN-010804,dokki,new_cairo,30.03823,31.21136,30.01917,31.50374,2026-11-28T08:33:41+02:00,38.552,55.3,instant,201.0,eg-synthetic-2026.11,True,Dokki Square,American University in Cairo (New Cairo),long,morning_peak
+EG-SYN-000998,dokki,mohandessin,30.03823,31.21136,30.05326,31.20186,2026-11-28T09:57:05+02:00,2.88,4.8,instant,30.0,eg-synthetic-2026.11,True,Dokki Square,Mostafa Mahmoud Square,short,morning_peak
+EG-SYN-000133,giza_square,nasr_city,30.02681,31.20592,30.07327,31.34587,2026-11-28T10:04:35+02:00,19.777,28.6,instant,128.0,eg-synthetic-2026.11,True,Cairo University,City Stars,medium,midday
+EG-SYN-001946,giza_square,abbassia,30.02681,31.20592,30.07547,31.29041,2026-11-28T19:59:52+02:00,11.821,19.0,instant,81.5,eg-synthetic-2026.11,True,Cairo University,Ain Shams University,medium,evening_peak
+EG-SYN-000478,nasr_city,haram,30.07327,31.34587,29.97916,31.13421,2026-11-28T23:39:48+02:00,31.459,53.1,instant,164.5,eg-synthetic-2026.11,True,City Stars,Great Pyramid of Giza,long,night
